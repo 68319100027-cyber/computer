@@ -1,0 +1,1453 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <title>แผนกวิชาคอมพิวเตอร์ | วิทยาลัยเทคนิคบัวใหญ่</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <style>
+    /* ===== FONT ===== */
+    @font-face {
+      font-family: "FC Vision [Non-commercial]";
+      src: url("fonts/FCVision[Non-commercial]-Light.ttf") format("truetype");
+      font-weight: 300;
+    }
+    @font-face {
+      font-family: "FC Vision [Non-commercial]";
+      src: url("fonts/FCVision[Non-commercial]-Bold.ttf") format("truetype");
+      font-weight: 700;
+    }
+
+    /* ===== RESET ===== */
+    *{margin:0;padding:0;box-sizing:border-box}
+
+    body{
+      font-family:"FC Vision [Non-commercial]",sans-serif;
+      color:#fff;
+      overflow-x:hidden;
+      background:#000;
+      transition: background .4s ease, color .4s ease;
+    }
+
+    body.light{
+      background:#f4f4f4;
+      color:#111;
+    }
+
+    /* ===== HERO BACKGROUND ===== */
+    .hero-bg{
+      position:fixed;
+      inset:0;
+      background:url("img/แบล็คกราว.jpg") no-repeat center center;
+      background-size:cover;
+      z-index:-2;
+      transition: filter .4s ease, background-image .6s ease;
+    }
+
+    body.light .hero-bg{
+      filter: brightness(1.2) contrast(0.95);
+    }
+
+    .hero-overlay{
+      position: fixed;
+      inset: 0;
+      background: linear-gradient(to bottom,
+        rgba(0,0,0,0.0) 0%,
+        rgba(0,0,0,0.0) 60%,
+        rgba(0,0,0,0.3) 80%,
+        rgba(0,0,0,0.7) 100%
+      );
+      z-index: -1;
+      transition: background .4s ease;
+    }
+
+    body.light .hero-overlay{
+      background: linear-gradient(to bottom,
+        rgba(255,255,255,0.0) 0%,
+        rgba(255,255,255,0.0) 60%,
+        rgba(255,255,255,0.2) 80%,
+        rgba(255,255,255,0.6) 100%
+      );
+    }
+
+    /* ===== HERO CONTENT ===== */
+    .hero-content{
+      padding-top: 45vh;
+      padding-left: 60px;
+      padding-right: 40px;
+      max-width: 900px;
+    }
+
+    .hero-content h1{
+      font-weight: 800;
+      margin-bottom: 16px;
+      line-height: 0.95;
+    }
+
+    .line1{
+      display:block;
+      font-size: clamp(4rem, 3vw, 2.6rem);
+      letter-spacing: 3px;
+      margin-bottom: -20px;
+    }
+
+    .line2{
+      display:block;
+      font-size: clamp(11.5rem, 9vw, 7rem);
+      letter-spacing: -2px;
+      font-weight: 1000;
+      margin-bottom: 7px;
+    }
+
+    .line3{
+      display:block;
+      font-size: clamp(4rem, 3vw, 2.6rem);
+      letter-spacing: 3px;
+      opacity: 0.95;
+    }
+
+    .hero-content p{
+      font-size:1.15rem;
+      line-height:1.7;
+      color:#ddd;
+      max-width:650px;
+      margin-bottom:28px;
+      font-weight:300;
+      transition: color .3s ease;
+    }
+
+    body.light .hero-content p{
+      color:#333;
+    }
+
+    .hero-btn{
+      display:inline-block;
+      padding:12px 130px;
+      border-radius:999px;
+      background:#ffffff;
+      color:#000000;
+      text-decoration:none;
+      font-size:1.5rem;
+      font-weight:700;
+      box-shadow:0 8px 24px rgba(0, 0, 0, 0.5);
+      transition:transform .2s ease, box-shadow .2s ease;
+    }
+
+    .hero-btn:hover{
+      transform:translateY(-2px);
+      box-shadow:0 12px 36px rgba(0, 0, 0, 0.65);
+    }
+
+    /* ===== CARD SECTION ===== */
+    .card-section {
+      padding-top: 50px;
+      padding-bottom: 80px;
+    }
+
+    body.light .menu-label{
+      color:#111;
+      opacity:1;
+    }
+
+    .card-row {
+      padding-left: 40px;
+      padding-right: 40px;
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 20px;
+      width: 100%;
+    }
+
+    .menu-card{
+      aspect-ratio:2/3;
+      overflow:hidden;
+      position:relative;
+      cursor:pointer;
+      background:#111;
+      box-shadow:0 12px 35px rgba(0,0,0,.85);
+      transition:transform .35s ease, box-shadow .35s ease, background .3s ease;
+      transform-style: preserve-3d;
+      border-radius: 12px; 
+    }
+
+    body.light .menu-card{
+      background:#fff;
+      box-shadow:0 12px 35px rgba(0,0,0,.25);
+    }
+
+    .menu-card:hover{
+      transform: translateY(-12px) rotateX(4deg) rotateY(-4deg);
+      box-shadow:
+        0 0 25px rgba(255, 200, 120, 0.25),
+        0 0 45px rgba(140, 90, 255, 0.18);
+      z-index:2;
+    }
+
+    .menu-card img{
+      width:100%;
+      height:100%;
+      object-fit:cover;
+      display:block;
+      transition: transform 0.6s ease;
+    }
+
+    .menu-card:hover img{
+      transform: scale(1.08);
+    }
+
+    .menu-card::after{
+      content:"";
+      position:absolute;
+      inset:0;
+      background: linear-gradient(to top,
+        rgba(0,0,0,0.9) 0%,
+        rgba(0,0,0,0.2) 35%,
+        rgba(0,0,0,0.0) 60%
+      );
+      pointer-events:none;
+    }
+
+    body.light .menu-card::after{
+      background: linear-gradient(to top,
+        rgba(255,255,255,0.85) 0%,
+        rgba(255,255,255,0.3) 35%,
+        rgba(255,255,255,0.0) 60%
+      );
+    }
+
+    .menu-card-title{
+      position:absolute;
+      bottom:16px;
+      left:16px;
+      right:16px;
+      z-index:2;
+      font-size:1.4rem;
+      line-height:1.2;
+      letter-spacing:.4px;
+      font-family:"FC Vision [Non-commercial]",sans-serif;
+      font-weight:700;
+      transition: text-shadow 0.4s ease, transform 0.4s ease, color .3s ease;
+    }
+
+    body.light .menu-card-title{
+      color:#111;
+    }
+
+    .menu-card:hover .menu-card-title{
+      text-shadow: 0 0 10px rgba(255, 215, 120, 0.8);
+      transform: translateY(-2px);
+    }
+
+    footer{
+      padding:40px 20px;
+      text-align:center;
+      font-size:.95rem;
+      color:#aaa;
+      font-weight:300;
+      transition: color .3s ease;
+    }
+
+    body.light footer{
+      color:#555;
+    }
+
+    @media (max-width:768px){
+      .hero-content{
+        padding-top: 55vh;
+        padding-left:20px;
+      }
+
+      .card-section{
+        padding-top:120px;
+      }
+
+      .menu-card-title{
+        font-size:1.2rem;
+      }
+    }
+
+    /* ===== RUNNING GOLD BORDER ===== */
+    .glow {
+      position: absolute;
+      width: 20px;
+      height: 150px;
+      background: radial-gradient(
+        ellipse at center,
+        rgba(255, 215, 120, 1) 0%,
+        rgba(255, 215, 120, 0.9) 25%,
+        rgba(255, 215, 120, 0.6) 45%,
+        rgba(255, 215, 120, 0.25) 65%,
+        transparent 85%
+      );
+      filter: blur(4px);
+      opacity: 1;
+      pointer-events: none;
+    }
+
+    .glow.left {
+      left: -8px;
+      top: 100%;
+      animation: glowUp 9s linear infinite;
+    }
+
+    .glow.right {
+      right: -8px;
+      top: -160px;
+      animation: glowDown 9s linear infinite;
+    }
+
+    .menu-card:hover .glow {
+      opacity: 1;
+      filter: blur(4px);
+      animation-duration: 6s;
+    }
+
+    @keyframes glowUp {
+      from { top: 100%; }
+      to   { top: -160px; }
+    }
+
+    @keyframes glowDown {
+      from { top: -160px; }
+      to   { top: 100%; }
+    }
+
+    .menu-card {
+      opacity: 0;
+      transform: translateY(20px);
+      animation: cardIn 0.6s ease forwards;
+    }
+
+    .menu-card:nth-child(1) { animation-delay: 0.05s; }
+    .menu-card:nth-child(2) { animation-delay: 0.12s; }
+    .menu-card:nth-child(3) { animation-delay: 0.19s; }
+    .menu-card:nth-child(4) { animation-delay: 0.26s; }
+    .menu-card:nth-child(5) { animation-delay: 0.33s; }
+    .menu-card:nth-child(6) { animation-delay: 0.4s; }
+
+    @keyframes cardIn {
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .highlight {
+      color: #2bff00;
+      font-weight: 600;
+    }
+
+    body.light .highlight{
+      color:#4686e5;
+    }
+
+    .menu-link {
+      text-decoration: none;
+      color: inherit;
+    }
+    .menu-link:visited {
+      color: inherit;
+    }
+
+    .fire-overlay{
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      z-index: -1;
+      pointer-events: none;
+      mix-blend-mode: screen;
+      opacity: 0.9;
+      transition: opacity .4s ease;
+    }
+
+    /* ===== TOP BAR + SETTINGS ===== */
+    .top-bar{
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 60px;
+      display: flex;
+      align-items: center;
+      padding: 0 30px;
+      gap: 30px;
+      background: rgba(0,0,0,0.35);
+      backdrop-filter: blur(8px);
+      z-index: 9999;
+      transition: background .3s ease, color .3s ease;
+      justify-content: space-between;
+    }
+
+    body.light .top-bar{
+      background: rgba(255,255,255,0.6);
+      color:#111;
+    }
+
+    .top-left,
+    .top-right {
+      display: flex;
+      align-items: center;
+      gap: 30px;
+    }
+
+    .top-btn{
+      font-size: 1.05rem;
+      font-weight: 600;
+      color: inherit;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .search-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+
+    .search-icon {
+      width: 22px;
+      height: 22px;
+      object-fit: contain;
+    }
+
+    /* ===== Login Popup ===== */
+    .login-popup{
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.55);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 20000;
+    }
+
+    .login-popup.show{
+      display: flex;
+    }
+
+    .login-box{
+      background: rgba(0,0,0,0.85);
+      backdrop-filter: blur(10px);
+      padding: 28px 26px;
+      border-radius: 18px;
+      width: 320px;
+      text-align: center;
+      color: #fff;
+      position: relative;
+      animation: popupFold .45s ease;
+      transform-origin: top center;
+    }
+
+    @keyframes popupFold {
+      from {
+        transform: scaleY(0) translateY(-20px);
+        opacity: 0;
+      }
+      to {
+        transform: scaleY(1) translateY(0);
+        opacity: 1;
+      }
+    }
+
+    body.ui-light .login-box{
+      background: rgba(255,255,255,0.95);
+      color:#111;
+    }
+
+    .login-title{
+      font-size: 1.4rem;
+      font-weight: 700;
+      margin-bottom: 14px;
+    }
+
+    .login-input{
+      width: 100%;
+      padding: 10px 14px;
+      border-radius: 999px;
+      border: none;
+      margin-bottom: 10px;
+      font-size: .95rem;
+      outline: none;
+    }
+
+    .login-btn{
+      width: 100%;
+      padding: 12px 0;
+      border-radius: 999px;
+      border: none;
+      font-size: 1rem;
+      font-weight: 600;
+      margin-bottom: 12px;
+      cursor: pointer;
+      transition: transform .2s ease, box-shadow .2s ease;
+    }
+
+    .login-btn:hover{
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px rgba(0,0,0,.4);
+    }
+
+    .login-btn.primary{
+      background: #2bff00;
+      color: #000;
+    }
+
+    .login-btn.google{
+      background: #ffffff;
+      color: #111;
+    }
+
+    .login-btn.facebook{
+      background: #1877f2;
+      color: #ffffff;
+    }
+
+    .login-close{
+      position: absolute;
+      top: 10px;
+      right: 12px;
+      cursor: pointer;
+      font-size: 1.2rem;
+      opacity: .8;
+    }
+
+    .login-close:hover{
+      opacity: 1;
+    }
+
+    .login-icon{
+      width: 20px;
+      height: 20px;
+      margin-right: 10px;
+      vertical-align: middle;
+    }
+
+    .login-error{
+      color: #ff4d4d;
+      font-size: .85rem;
+      margin-bottom: 8px;
+      display: none;
+    }
+
+    /* ===== Profile Button ===== */
+    .profile-btn{
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      overflow: hidden;
+      cursor: pointer;
+      position: relative;
+      display: none;
+    }
+
+    .profile-btn img{
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .provider-badge{
+      position: absolute;
+      bottom: -2px;
+      right: -2px;
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      background: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 1px solid #ccc;
+    }
+
+    .provider-badge img{
+      width: 10px;
+      height: 10px;
+    }
+
+    .profile-menu{
+      position: absolute;
+      top: 60px;
+      right: 30px;
+      background: rgba(0,0,0,0.85);
+      backdrop-filter: blur(10px);
+      border-radius: 14px;
+      padding: 10px;
+      width: 160px;
+      display: none;
+      z-index: 20001;
+    }
+
+    body.ui-light .profile-menu{
+      background: rgba(255,255,255,0.95);
+      color:#111;
+    }
+
+    .profile-menu-item{
+      padding: 10px 12px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: .95rem;
+    }
+
+    .profile-menu-item:hover{
+      background: rgba(255,255,255,0.1);
+    }
+
+    body.ui-light .profile-menu-item:hover{
+      background: rgba(0,0,0,0.05);
+    }
+
+    /* ===== Settings Panel ===== */
+    .settings-panel{
+      position: fixed;
+      top: 70px;
+      left: 30px;
+      background: rgba(0,0,0,0.8);
+      backdrop-filter: blur(12px);
+      padding: 18px 20px;
+      border-radius: 16px;
+      width: 280px;
+      display: none;
+      z-index: 10000;
+      color:#fff;
+      transition: background .3s ease, color .3s ease;
+    }
+
+    body.light .settings-panel{
+      background: rgba(255,255,255,0.9);
+      color:#111;
+    }
+
+    .settings-panel.show{
+      display: block;
+    }
+
+    .settings-title{
+      font-size:1.1rem;
+      font-weight:700;
+      margin-bottom:12px;
+      opacity:.9;
+    }
+
+    .setting-item{
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+      font-size: 0.95rem;
+    }
+
+    /* ===== สวิตช์ ===== */
+    .switch {
+      position: relative;
+      display: inline-block;
+      width: 46px;
+      height: 24px;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .switch input {
+      opacity: 0;
+      width: 0;
+      height: 0;
+    }
+
+    .slider {
+      position: absolute;
+      inset: 0;
+      background-color: #555;
+      border-radius: 999px;
+      transition: 0.3s;
+    }
+
+    body.light .slider{
+      background-color:#bbb;
+    }
+
+    .slider::before {
+      content: "";
+      position: absolute;
+      height: 18px;
+      width: 18px;
+      left: 3px;
+      bottom: 3px;
+      background-color: white;
+      border-radius: 50%;
+      transition: 0.3s;
+    }
+
+    .switch input:checked + .slider {
+      background-color: #2bff00;
+    }
+
+    .switch input:checked + .slider::before {
+      transform: translateX(22px);
+    }
+
+    /* ===== Tone Overlay ===== */
+    .tone-overlay{
+      position:fixed;
+      inset:0;
+      z-index:-1;
+      pointer-events:none;
+      opacity:0;
+      transition: opacity .4s ease;
+    }
+
+    .tone-overlay.warm{
+      background: radial-gradient(circle at top,
+        rgba(255,140,0,0.25),
+        rgba(255,0,0,0.15),
+        rgba(0,0,0,0.0)
+      );
+    }
+
+    .tone-overlay.cool{
+      background: radial-gradient(circle at top,
+        rgba(0,200,255,0.25),
+        rgba(0,80,255,0.15),
+        rgba(0,0,0,0.0)
+      );
+    }
+
+    .tone-on .tone-overlay{
+      opacity:1;
+    }
+
+    /* ===== PERFORMANCE MODE ===== */
+    body.low-performance .glow,
+    body.low-performance .menu-card:hover,
+    body.low-performance .menu-card:hover img {
+      animation: none !important;
+      transition: none !important;
+      transform: none !important;
+      box-shadow: none !important;
+      filter: none !important;
+    }
+
+    body.low-performance .fire-overlay {
+      display: none !important;
+    }
+
+    body.low-performance .hero-overlay,
+    body.low-performance .top-bar,
+    body.low-performance .settings-panel {
+      backdrop-filter: none !important;
+    }
+
+    /* ===== UI โหมดสว่าง ===== */
+    body.ui-light {
+      background: transparent !important;
+      color: #111;
+    }
+
+    body.ui-light .navbar,
+    body.ui-light .settings-panel,
+    body.ui-light .card,
+    body.ui-light .menu,
+    body.ui-light .popup {
+      background: rgba(255, 255, 255, 0.9);
+      color: #111;
+    }
+
+    body.ui-light .toggle {
+      background: #ddd;
+    }
+
+    body.ui-light .toggle.active {
+      background: #4caf50;
+    }
+
+    /* ===== Tri Switch (3-step Language) ===== */
+    .tri-switch{
+      width:64px;
+      height:24px;
+      background:#555;
+      border-radius:999px;
+      position:relative;
+      cursor:pointer;
+      transition:.25s;
+    }
+    .tri-switch::before{
+      content:"";
+      position:absolute;
+      width:18px;
+      height:18px;
+      background:white;
+      border-radius:50%;
+      top:3px;
+      left:3px;
+      transition:.25s;
+    }
+
+    .tri-switch.step-th{
+      background:#facc15;
+    }
+    .tri-switch.step-th::before{
+      transform:translateX(20px);
+    }
+
+    .tri-switch.step-en{
+      background:#22c55e;
+    }
+    .tri-switch.step-en::before{
+      transform:translateX(40px);
+    }
+
+    body.ui-light .top-bar,
+    body.ui-light .settings-panel {
+      background: rgba(255, 255, 255, 0.95) !important;
+      color: #111 !important;
+    }
+
+    body.ui-light .settings-title {
+      color: #111 !important;
+    }
+
+    body.ui-light .setting-item {
+      color: #111 !important;
+    }
+
+    body.ui-light .slider {
+      background-color: #ccc !important;
+    }
+
+    body.ui-light .switch input:checked + .slider {
+      background-color: #22c55e !important;
+    }
+
+    body.ui-light .tri-switch {
+      background: #ddd !important;
+    }
+
+    body.ui-light .tri-switch.step-th {
+      background: #facc15 !important;
+    }
+
+    body.ui-light .tri-switch.step-en {
+      background: #22c55e !important;
+    }
+
+    body.ui-light .menu-card {
+      box-shadow: 0 12px 35px rgba(0,0,0,0.15),
+                  0 0 20px rgba(255,255,255,0.6);
+    }
+
+    body.ui-light .menu-card::after {
+      background: linear-gradient(to top,
+        rgba(255,255,255,0.85) 0%,
+        rgba(255,255,255,0.35) 35%,
+        rgba(255,255,255,0.0) 60%
+      ) !important;
+    }
+
+    body.ui-light .menu-card:hover {
+      box-shadow:
+        0 0 25px rgba(180, 200, 255, 0.45),
+        0 0 45px rgba(140, 180, 255, 0.25);
+    }
+
+    body.ui-light .menu-card:hover .menu-card-title {
+      text-shadow: 0 0 10px rgba(120, 170, 255, 0.8);
+    }
+
+    body.ui-light .glow {
+      background: radial-gradient(
+        ellipse at center,
+        rgba(180, 220, 255, 1) 0%,
+        rgba(180, 220, 255, 0.8) 30%,
+        rgba(180, 220, 255, 0.4) 55%,
+        transparent 80%
+      );
+      filter: blur(6px);
+    }
+
+    .menu-label {
+      margin-left: 40px;
+      margin-bottom: 12px;
+      font-weight: 700;
+      letter-spacing: 1px;
+    }
+
+    .tone-item span{
+      letter-spacing: 1px;
+    }
+    .provider-badge{
+  position:absolute;
+  bottom:-2px;
+  right:-2px;
+  width:20px;
+  height:20px;
+  border-radius:50%;
+  background:#fff;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  box-shadow:0 0 6px rgba(0,0,0,0.4);
+}
+
+.profile-btn{
+  position:relative;
+  width:44px;
+  height:44px;
+  border-radius:50%;
+  overflow:visible; /* ❗ จาก hidden → visible */
+}
+
+.profile-btn img#profileImg{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  border-radius:50%;
+}
+
+.provider-icon{
+  position:absolute;
+  bottom:-6px;
+  right:-12px;
+  width:28px;
+  height:auto;
+  z-index:10;
+  pointer-events:none;
+  filter:drop-shadow(0 2px 4px rgba(0,0,0,0.4));
+}
+.hero-bg,
+.hero-overlay,
+.fire-overlay,
+.tone-overlay {
+  pointer-events: none;
+}
+
+.top-bar {
+  pointer-events: auto;
+}
+
+
+  </style>
+</head>
+<body>
+
+  <!-- ===== Top Bar ===== -->
+  <div class="top-bar">
+    <div class="top-left">
+      <div class="top-btn" onclick="openGeneral()">ตั้งค่าทั่วไป</div>
+      <div class="top-btn" onclick="openTheme()">ธีม/โหมด</div>
+      <div class="top-btn">รายงานปัญหา</div>
+    </div>
+
+    <div class="top-right">
+      <div class="top-btn search-btn">
+        <img src="img/ค้นหา.png" alt="ค้นหา" class="search-icon">
+      </div>
+
+      <!-- ปุ่มเข้าสู่ระบบ -->
+      <div class="top-btn" id="loginBtn" onclick="openLogin()">เข้าสู่ระบบ</div>
+
+      <!-- ปุ่มโปรไฟล์ -->
+      <div class="profile-btn" id="profileBtn" onclick="toggleProfileMenu()">
+        <img id="profileImg" src="">
+        <div class="provider-badge" id="providerBadge">
+          <img id="providerIcon" src="">
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- เมนูโปรไฟล์ -->
+  <div class="profile-menu" id="profileMenu">
+    <div class="profile-menu-item" onclick="logout()">ออกจากระบบ</div>
+  </div>
+
+  <div id="profileBtn" class="profile-btn">
+    <img id="profileImg" src="img/default-profile.png">
+    <img id="providerIcon" class="provider-icon" src="img/google.png">
+  </div>
+  
+  
+  <!-- ===== Login Popup ===== -->
+  <div class="login-popup" id="loginPopup">
+    <div class="login-box">
+      <div class="login-title">เข้าสู่ระบบ</div>
+
+      <div class="login-error" id="loginError"></div>
+
+      <input type="email" id="emailInput" class="login-input" placeholder="อีเมล">
+      <input type="password" id="passwordInput" class="login-input" placeholder="รหัสผ่าน">
+
+      <!-- Email/Password ปิดการใช้งาน (โชว์ UI เดิมไว้) -->
+      <button class="login-btn primary" onclick="emailDisabled()">เข้าสู่ระบบ</button>
+
+      <!-- Google Login ใช้งานจริง -->
+      <button class="login-btn google" onclick="loginWithGoogle()">
+        <img src="img/google.png" class="login-icon"> Google
+      </button>
+      
+      <!-- Facebook ยังอยู่ แต่ไม่ล็อกอินจริง -->
+      <button class="login-btn facebook" onclick="fakeFacebookLogin()">
+        <img src="img/Facebook.png" class="login-icon"> Facebook
+      </button>
+
+      <div class="login-close" onclick="closeLogin()">✕</div>
+    </div>
+  </div>
+
+  <!-- ===== Settings Panel: General ===== -->
+  <div class="settings-panel" id="generalPanel">
+    <div class="settings-title">ตั้งค่าทั่วไป</div>
+
+    <div class="setting-item">
+      แอนิเมชัน
+      <label class="switch">
+        <input type="checkbox" id="toggleAnimation" checked>
+        <span class="slider"></span>
+      </label>
+    </div>
+
+    <div class="setting-item">
+      ภาษา
+      <div class="tri-switch" id="toggleLanguage"></div>
+    </div>
+
+    <div class="setting-item">
+      เสียง FX
+      <label class="switch">
+        <input type="checkbox" id="toggleSound">
+        <span class="slider"></span>
+      </label>
+    </div>
+
+    <div class="setting-item">
+      โฆษณา
+      <label class="switch">
+        <input type="checkbox" id="toggleAds">
+        <span class="slider"></span>
+      </label>
+    </div>
+
+    <div class="setting-item">
+      🎮 โหมดเกม
+      <label class="switch">
+        <input type="checkbox" id="toggleGameMode">
+        <span class="slider"></span>
+      </label>
+    </div>
+
+    <div class="setting-item">
+      🖥 HUD
+      <label class="switch">
+        <input type="checkbox" id="toggleHUD">
+        <span class="slider"></span>
+      </label>
+    </div>
+  </div>
+
+  <!-- ===== Settings Panel: Theme ===== -->
+  <div class="settings-panel" id="themePanel">
+    <div class="settings-title">ธีม / โหมด</div>
+  
+    <div class="setting-item">
+      <span>มืด / สว่าง</span>
+      <label class="switch">
+        <input type="checkbox" id="themeToggle">
+        <span class="slider"></span>
+      </label>
+    </div>
+  
+    <div class="setting-item">
+      <span>โทน</span>
+    </div>
+  
+    <div class="setting-item tone-item">
+      <span>CINEMATIC</span>
+      <label class="switch">
+        <input type="checkbox" name="tone" value="cinematic">
+        <span class="slider"></span>
+      </label>
+    </div>
+  
+    <div class="setting-item tone-item">
+      <span>FIRE</span>
+      <label class="switch">
+        <input type="checkbox" name="tone" value="fire">
+        <span class="slider"></span>
+      </label>
+    </div>
+  
+    <div class="setting-item tone-item">
+      <span>ICE</span>
+      <label class="switch">
+        <input type="checkbox" name="tone" value="ice">
+        <span class="slider"></span>
+      </label>
+    </div>
+  
+    <div class="setting-item tone-item">
+      <span>NATURE</span>
+      <label class="switch">
+        <input type="checkbox" name="tone" value="nature">
+        <span class="slider"></span>
+      </label>
+    </div>
+  
+    <div class="setting-item tone-item">
+      <span>CYBER</span>
+      <label class="switch">
+        <input type="checkbox" name="tone" value="cyber">
+        <span class="slider"></span>
+      </label>
+    </div>
+  </div>
+  
+
+  <!-- เอฟเฟคไฟ -->
+  <video class="fire-overlay" id="fireEffect" autoplay muted loop playsinline>
+    <source src="video/sprak.mp4" type="video/mp4">
+  </video>
+
+  <!-- Tone Overlay -->
+  <div class="tone-overlay warm" id="toneOverlay"></div>
+
+  <!-- Background -->
+  <div class="hero-bg" id="heroBg"></div>
+  <div class="hero-overlay"></div>
+
+  <!-- Hero Content -->
+  <section class="hero-content">
+    <h1>
+      <span class="line1" data-th="แผนกคอมพิวเตอร์" data-en="COMPUTER DEPARTMENT">COMPUTER DEPARTMENT</span>
+      <span class="line2" data-th="บัวใหญ่" data-en="BUAYAI">BUAYAI</span>
+      <span class="line3" data-th="วิทยาลัยเทคนิค" data-en="TECHNICAL COLLEGE">TECHNICAL COLLEGE</span>
+    </h1>
+
+    <p data-th="ระบบจัดการแจ้งเตือนนักเรียน นักศึกษา และผู้ปกครอง วิทยาลัยเทคนิคบัวใหญ่"
+       data-en="Notification management system for students and parents at Buayai Technical College">
+      ระบบจัดการแจ้งเตือนนักเรียน นักศึกษา และผู้ปกครอง
+      <span class="highlight">วิทยาลัยเทคนิคบัวใหญ่</span>
+    </p>
+    <a href="home.html" class="hero-btn" data-th="หน้าหลัก" data-en="Home">หน้าหลัก</a>
+  </section>
+
+  <!-- Card Row -->
+  <section class="card-section">
+    <div class="menu-label">MENU</div>
+    <div class="card-row">
+      <a href="computer.html" class="menu-link">
+        <div class="menu-card">
+          <div class="glow left"></div>
+          <div class="glow right"></div>
+          <img src="img/การ์ด1.jpg">
+          <div class="menu-card-title" data-th="แผนกวิชาคอมพิวเตอร์" data-en="Computer Department">แผนกวิชาคอมพิวเตอร์</div>
+        </div>
+      </a>
+
+      <a href="portfolio.html" class="menu-link">
+        <div class="menu-card">
+          <div class="glow left"></div>
+          <div class="glow right"></div>
+          <img src="img/การ์ด2.jpg">
+          <div class="menu-card-title" data-th="ผลงาน" data-en="Portfolio">ผลงาน</div>
+        </div>
+      </a>
+
+      <a href="services.html" class="menu-link">
+        <div class="menu-card">
+          <div class="glow left"></div>
+          <div class="glow right"></div>
+          <img src="img/การ์ด3.jpg">
+          <div class="menu-card-title" data-th="บริการ" data-en="Services">บริการ</div>
+        </div>
+      </a>
+
+      <a href="systems.html" class="menu-link">
+        <div class="menu-card">
+          <div class="glow left"></div>
+          <div class="glow right"></div>
+          <img src="img/การ์ด4.jpg">
+          <div class="menu-card-title" data-th="ระบบ" data-en="SYSTEM">ระบบ</div>
+        </div>
+      </a>
+
+      <a href="contact.html" class="menu-link">
+        <div class="menu-card">
+          <div class="glow left"></div>
+          <div class="glow right"></div>
+          <img src="img/การ์ด5.jpg">
+          <div class="menu-card-title" data-th="ติดต่อ" data-en="Contact">ติดต่อ</div>
+        </div>
+      </a>
+
+      <a href="about.html" class="menu-link">
+        <div class="menu-card">
+          <div class="glow left"></div>
+          <div class="glow right"></div>
+          <img src="img/การ์ด6.jpg">
+          <div class="menu-card-title" data-th="เกี่ยวกับ" data-en="ABOUT">เกี่ยวกับ</div>
+        </div>
+      </a>
+    </div>
+  </section>
+
+  <footer>
+    © 2026 แผนกวิชาคอมพิวเตอร์ วิทยาลัยเทคนิคบัวใหญ่
+  </footer>
+
+  <!-- ===== Firebase SDK ===== -->
+  <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-auth-compat.js"></script>
+
+  <!-- ===== JS ===== -->
+  <script>
+    /* ===== Firebase Config ===== */
+    const firebaseConfig = {
+      apiKey: "AIzaSyAwtVaIjrzCCXPkylGXK0sxd10qZvXtZug",
+      authDomain: "bua-yai-computer.firebaseapp.com",
+      projectId: "bua-yai-computer",
+      storageBucket: "bua-yai-computer.firebasestorage.app",
+      messagingSenderId: "640747042596",
+      appId: "1:640747042596:web:a02c45930ebed2584ae5b1",
+      measurementId: "G-NPQZB85373"
+    };
+  
+    firebase.initializeApp(firebaseConfig);
+    const auth = firebase.auth();
+  
+    /* ===== Login UI Control ===== */
+    function openLogin(){
+      document.getElementById('loginPopup').classList.add('show');
+    }
+  
+    function closeLogin(){
+      document.getElementById('loginPopup').classList.remove('show');
+      document.getElementById('loginError').style.display = 'none';
+    }
+  
+    function toggleProfileMenu(){
+      const menu = document.getElementById('profileMenu');
+      menu.style.display = menu.style.display === 'block' ? 'none' : 'block';
+    }
+  
+    /* ===== Auth Functions ===== */
+    function loginWithEmail(){
+      const email = document.getElementById('emailInput').value;
+      const password = document.getElementById('passwordInput').value;
+      const errorBox = document.getElementById('loginError');
+  
+      auth.signInWithEmailAndPassword(email, password)
+        .then(() => {
+          closeLogin();
+        })
+        .catch(err => {
+          if (err.code === 'auth/user-not-found') {
+            auth.createUserWithEmailAndPassword(email, password)
+              .then(() => {
+                closeLogin();
+              })
+              .catch(e => {
+                errorBox.textContent = e.message;
+                errorBox.style.display = 'block';
+              });
+          } else {
+            errorBox.textContent = err.message;
+            errorBox.style.display = 'block';
+          }
+        });
+    }
+  
+    function loginWithGoogle(){
+      const provider = new firebase.auth.GoogleAuthProvider();
+      auth.signInWithPopup(provider)
+        .then(() => closeLogin())
+        .catch(err => alert(err.message));
+    }
+  
+    function fakeFacebookLogin(){
+      alert("ฟีเจอร์ Facebook ยังไม่เปิดใช้งาน (ปุ่มโชว์เฉยๆ 😎)");
+    }
+  
+    function logout(){
+      auth.signOut().then(() => {
+        document.getElementById('profileMenu').style.display = 'none';
+      });
+    }
+  
+    /* ===== Auth State Listener (แก้ตรงนี้เป็นหลัก) ===== */
+    auth.onAuthStateChanged(user => {
+      const loginBtn = document.getElementById('loginBtn');
+      const profileBtn = document.getElementById('profileBtn');
+      const profileImg = document.getElementById('profileImg');
+      const providerIcon = document.getElementById('providerIcon');
+      const providerBadge = document.getElementById('providerBadge');
+  
+      if (user) {
+        loginBtn.style.display = 'none';
+        profileBtn.style.display = 'block';
+  
+        profileImg.src = user.photoURL || 'img/default-profile.png';
+  
+        const providerId = user.providerData[0]?.providerId;
+  
+        if (providerId === 'google.com') {
+          providerIcon.src = 'img/google.png';
+          providerBadge.style.display = 'flex';
+        } else {
+          providerBadge.style.display = 'none';
+        }
+  
+      } else {
+        loginBtn.style.display = 'block';
+        profileBtn.style.display = 'none';
+        profileMenu.style.display = 'none';
+      }
+    });
+  
+    /* ===== Settings Logic (เดิม) ===== */
+    const generalPanel = document.getElementById('generalPanel');
+    const themePanel = document.getElementById('themePanel');
+  
+    function togglePanel(panel) {
+      const isOpen = panel.classList.contains('show');
+      generalPanel.classList.remove('show');
+      themePanel.classList.remove('show');
+      if (!isOpen) panel.classList.add('show');
+    }
+  
+    function openGeneral() {
+      togglePanel(generalPanel);
+    }
+  
+    function openTheme() {
+      togglePanel(themePanel);
+    }
+  
+    const toggleAnimation = document.getElementById('toggleAnimation');
+    const toggleSound = document.getElementById('toggleSound');
+    const toggleAds = document.getElementById('toggleAds');
+    const toggleTheme = document.getElementById('themeToggle');
+  
+    const fireEffect = document.getElementById('fireEffect');
+    const toneOverlay = document.getElementById('toneOverlay');
+    const heroBg = document.getElementById('heroBg');
+    const body = document.body;
+  
+    const defaultBg = heroBg.style.backgroundImage || 'url("img/แบล็คกราว.jpg")';
+    const defaultVideo = fireEffect.querySelector('source').src;
+    const defaultOverlayClass = toneOverlay.className;
+  
+    toggleAnimation.addEventListener('change', ()=>{
+      fireEffect.style.opacity = toggleAnimation.checked ? '0.4' : '0';
+    });
+  
+    const toggleLanguage = document.getElementById('toggleLanguage');
+    let languageStep = 0;
+  
+    const textElements = document.querySelectorAll('[data-th][data-en]');
+    const originalTexts = Array.from(textElements).map(el => el.textContent);
+  
+    toggleLanguage.addEventListener('click', () => {
+      languageStep = (languageStep + 1) % 3;
+  
+      toggleLanguage.classList.remove('step-th', 'step-en');
+  
+      if (languageStep === 0) {
+        textElements.forEach((el, i) => {
+          el.textContent = originalTexts[i];
+        });
+      } 
+      else if (languageStep === 1) {
+        toggleLanguage.classList.add('step-th');
+        textElements.forEach(el => {
+          el.textContent = el.dataset.th;
+        });
+      } 
+      else if (languageStep === 2) {
+        toggleLanguage.classList.add('step-en');
+        textElements.forEach(el => {
+          el.textContent = el.dataset.en;
+        });
+      }
+    });
+  
+    toggleSound.addEventListener('change', ()=>{});
+    toggleAds.addEventListener('change', ()=>{});
+  
+    toggleTheme.addEventListener('change', ()=>{
+      body.classList.toggle('ui-light', toggleTheme.checked);
+    });
+  
+    const toneToggles = document.querySelectorAll('input[name="tone"]');
+  
+    const toneThemes = {
+      cinematic: {
+        bg: 'img/แบล็คกราว.jpg',
+        video: 'video/sparkfire.mp4'
+      },
+      fire: {
+        bg: 'img/ฮาวาย.jpg',
+        video: 'video/ฟองน้ำ.mp4'
+      },
+      ice: {
+        bg: 'img/bg-ice.jpg',
+        video: 'video/ice.mp4'
+      },
+      nature: {
+        bg: 'img/bg-nature.jpg',
+        video: 'video/leaves.mp4'
+      },
+      cyber: {
+        bg: 'img/bg-cyber.jpg',
+        video: 'video/cyber.mp4'
+      }
+    };
+  
+    toneToggles.forEach(toggle => {
+      toggle.addEventListener('change', () => {
+        if (toggle.checked) {
+          toneToggles.forEach(other => {
+            if (other !== toggle) other.checked = false;
+          });
+  
+          const tone = toggle.value;
+          const theme = toneThemes[tone];
+  
+          heroBg.style.backgroundImage = `url("${theme.bg}")`;
+  
+          const source = fireEffect.querySelector('source');
+          source.src = theme.video;
+          fireEffect.load();
+          fireEffect.style.opacity = toggleAnimation.checked ? '0.4' : '0';
+  
+          toneOverlay.style.opacity = 0;
+          body.classList.remove('tone-on');
+  
+        } else {
+          const anyOn = Array.from(toneToggles).some(t => t.checked);
+          if (!anyOn) {
+            heroBg.style.backgroundImage = defaultBg;
+  
+            const source = fireEffect.querySelector('source');
+            source.src = defaultVideo;
+            fireEffect.load();
+            fireEffect.style.opacity = toggleAnimation.checked ? '0.4' : '0';
+  
+            toneOverlay.className = defaultOverlayClass;
+            body.classList.remove('tone-on');
+          }
+        }
+      });
+    });
+  
+    const toggleGameMode = document.getElementById('toggleGameMode');
+    const toggleHUD = document.getElementById('toggleHUD');
+  
+    toggleGameMode.addEventListener('change', ()=>{});
+    toggleHUD.addEventListener('change', ()=>{});
+  </script>
+  
+
+</body>
+</html>

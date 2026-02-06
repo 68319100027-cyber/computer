@@ -1,0 +1,867 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<title>แผนกวิชาคอมพิวเตอร์</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+
+    /* ===== FONT ===== */
+    @font-face{
+      font-family:"FC Vision [Non-commercial]";
+      src:url("fonts/FCVision[Non-commercial]-Regular.ttf") format("truetype");
+      font-weight: normal;
+      font-style: normal;
+    }
+    @font-face{
+      font-family:"FC Vision [Non-commercial]";
+      src:url("fonts/FCVision[Non-commercial]-Bold.ttf") format("truetype");
+      font-weight: bold;
+      font-style: normal;
+    }
+    @font-face{
+      font-family:"Impact";
+      src:url("fonts/impact.ttf") format("truetype");
+      font-weight: normal;
+      font-style: normal;
+    }
+    
+    /* ===== RESET ===== */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    
+    body {
+      font-family: "FC Vision [Non-commercial]", sans-serif;
+      min-height: 100vh;
+      background: url("https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=1600&q=80") center/cover no-repeat;
+      overflow-x: hidden;
+    }
+    
+    /* ภาษาอังกฤษใช้ Impact */
+    .eng {
+      font-family: Impact, sans-serif;
+    }
+    
+    /* เบลอพื้นหลังเมื่อเมนูเปิด */
+    body.menu-open .page-content {
+      filter: blur(6px);
+      transition: filter 0.3s ease;
+    }
+    
+    .page-content {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      text-align: center;
+    }
+    
+    /* Hero */
+    .hero h1 {
+      font-size: 3rem;
+      margin-bottom: 10px;
+    }
+    .hero p {
+      font-size: 1.2rem;
+      opacity: 0.9;
+    }
+    
+    /* กล่องครอบเมนู */
+    .menu-wrapper {
+      position: fixed;
+      left: 50%;
+      bottom: 0;
+      transform: translateX(-50%) translateY(100%);
+      width: 70%;
+      max-width: 1100px;
+      z-index: 1000;
+      transition: transform 0.4s ease;
+    }
+    
+    /* ตอนเปิดเมนู */
+    body.menu-open .menu-wrapper {
+      transform: translateX(-50%) translateY(0);
+    }
+    
+    /* ปุ่มติ่ง */
+    .menu-toggle {
+      position: absolute;
+      top: -30px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 90px;
+      height: 28px;
+      border-radius: 20px;
+      background: rgba(255,255,255,0.85);
+      backdrop-filter: blur(6px);
+      box-shadow: 0 4px 12px rgba(0,0,0,0.25);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+    
+    .menu-toggle span {
+      font-size: 14px;
+      color: #000;
+      transition: transform 0.3s ease;
+    }
+    
+    /* หมุนลูกศร */
+    body.menu-open .menu-toggle span {
+      transform: rotate(180deg);
+    }
+    
+    /* แผงเมนู */
+    .menu-panel {
+      background: rgba(255,255,255,0.85);
+      backdrop-filter: blur(10px);
+      border-radius: 22px;
+      padding: 24px 16px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.25);
+    }
+    
+    /* กลุ่มปุ่ม */
+    .menu-group {
+      display: flex;
+      gap: 12px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+    
+    .menu-group a {
+      padding: 12px 20px;
+      background: linear-gradient(145deg, #000, #222);
+      border-radius: 16px;
+      color: #fff;
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 600;
+      letter-spacing: 0.3px;
+      box-shadow: 
+        0 6px 15px rgba(0,0,0,0.35),
+        inset 0 0 0 rgba(255,255,255,0);
+      transition: 
+        transform 0.15s ease,
+        box-shadow 0.15s ease,
+        background 0.2s ease;
+    }
+    
+    .menu-group a:hover {
+      transform: translateY(-4px) scale(1.03);
+      background: linear-gradient(145deg, #111, #333);
+      box-shadow: 
+        0 10px 25px rgba(0,0,0,0.5),
+        0 0 12px rgba(255,255,255,0.15);
+    }
+    
+    .menu-group a:active {
+      transform: translateY(-1px) scale(0.98);
+      box-shadow: 
+        0 4px 10px rgba(0,0,0,0.4),
+        inset 0 3px 8px rgba(0,0,0,0.6);
+    }
+    
+    </style>
+    
+</head>
+<body>
+
+
+<!-- เมนู -->
+<div class="menu-wrapper">
+
+  <!-- ติ่ง -->
+  <div class="menu-toggle" onclick="toggleMenu()">
+    <span>▲</span>
+  </div>
+
+  <!-- แผง -->
+  <div class="menu-panel">
+    <div class="menu-group">
+      <a href="index.html">หน้าแรก</a>
+      <a href="home.html">หน้าหลัก</a>
+      <a href="activity.html">กิจกรรม</a>
+      <a href="#">ดาวน์โหลด</a>
+    </div>
+  </div>
+</div>
+
+</div>
+
+<script>
+function toggleMenu() {
+  document.body.classList.toggle("menu-open");
+}
+</script>
+
+</body>
+</html>
+
+
+
+
+
+
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <title>รูปกิจกรรมแผนก</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+@font-face{
+  font-family:"FC Vision [Non-commercial]";
+  src:url("fonts/FCVision[Non-commercial]-Regular.ttf") format("truetype");
+}
+@font-face{
+  font-family:"FC Vision [Non-commercial]";
+  src:url("fonts/FCVision[Non-commercial]-Bold.ttf") format("truetype");
+  font-weight:bold;
+}
+
+*{margin:0;padding:0;box-sizing:border-box;}
+body{
+  font-family:"FC Vision [Non-commercial]",sans-serif;
+  background:#ffffff;
+  color:#000000;
+  overflow-x:hidden;
+}
+
+/* ===== HEADINGS ===== */
+h1{
+  font-size:2.4rem;
+  margin:60px 0 20px;
+}
+.left-title{
+  text-align:left;
+  padding-left:10%;
+}
+
+/* ===== SECTIONS ===== */
+.album-section{
+  min-height:100vh;
+  padding-bottom:80px;
+  position:relative;
+}
+
+/* ===== CAROUSEL WRAPPER ===== */
+.carousel-wrapper{
+  position:relative;
+  width:100%;
+  height:80vh;
+  overflow:visible;
+}
+.carousel-track{
+  position:relative;
+  width:100%;
+  height:100%;
+}
+
+/* ===== ALBUM CARD (ขนาดใหญ่) ===== */
+.album-card{
+  width:min(80vw,1600px);
+  aspect-ratio:2/1;
+  position:absolute;
+  left:10%;
+  top:50%;
+  transform:translateY(-50%);
+  height:80vh;
+  max-height:800px;
+  border-radius:28px;
+  overflow:hidden;
+  box-shadow:0 20px 40px rgba(0,0,0,0.45);
+  opacity:0;
+  transition:all 0.6s ease;
+  text-decoration:none;
+  color:inherit;
+  background:#000;
+  pointer-events:none;
+}
+
+/* ตัวหลัก */
+.album-card.active{
+  opacity:1;
+  z-index:4;
+  pointer-events:auto;
+  filter:brightness(1);
+}
+
+/* ใบถัดไป */
+.album-card.next-1{
+  opacity:0.6;
+  transform:translate(15%,-50%) scale(0.97);
+  z-index:3;
+  filter:brightness(0.65) blur(1px);
+}
+.album-card.next-2{
+  opacity:0.45;
+  transform:translate(22%,-50%) scale(0.94);
+  z-index:2;
+  filter:brightness(0.45) blur(2px);
+}
+.album-card.next-3{
+  opacity:0.3;
+  transform:translate(29%,-50%) scale(0.91);
+  z-index:1;
+  filter:brightness(0.3) blur(3px);
+}
+.album-card.next-4{
+  opacity:0.2;
+  transform:translate(36%,-50%) scale(0.88);
+  z-index:0;
+  filter:brightness(0.2) blur(4px);
+}
+.album-card.hidden{
+  opacity:0;
+  z-index:-1;
+}
+
+/* ===== COVER GRID ===== */
+.cover-grid{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  width:100%;
+  height:100%;
+}
+.cover-grid img{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  display:block;
+}
+
+/* ===== COVER GRID แนวตั้ง ===== */
+.cover-grid-vertical{
+  display:grid;
+  grid-template-rows:1fr 1fr;
+  width:100%;
+  height:100%;
+}
+.cover-grid-vertical img{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  display:block;
+}
+
+.count-badge{
+  position:absolute;
+  top:20px;
+  right:20px;
+  background:rgba(0,0,0,0.75);
+  padding:8px 16px;
+  border-radius:999px;
+  font-size:1rem;
+  color:#fff;
+  pointer-events:none;
+}
+
+/* ===== NAV BUTTONS ===== */
+.nav-btn{
+  position:absolute;
+  top:50%;
+  transform:translateY(-50%);
+  background:rgba(0,0,0,0.6);
+  border:none;
+  color:#fff;
+  font-size:2.5rem;
+  width:60px;
+  height:60px;
+  border-radius:50%;
+  cursor:pointer;
+  z-index:10;
+}
+.nav-btn.left{left:40px;}
+.nav-btn.right{right:40px;}
+
+/* ================================================= */
+/* ===== SECTION 3 : แนวตั้ง 1:2 (ชิดขวา) ===== */
+/* ================================================= */
+.vertical-carousel .album-card{
+  width:min(32vw,600px);
+  aspect-ratio:1 / 2;
+  height:auto;
+  left:auto;
+  right:5%;
+  top:50%;
+  transform:translateY(-50%);
+  border-radius:24px;
+  overflow:hidden;
+  box-shadow:0 15px 30px rgba(0,0,0,0.35);
+  background:#000;
+  opacity:0;
+  pointer-events:none;
+}
+.vertical-carousel .album-card.active{
+  opacity:1;
+  z-index:4;
+  pointer-events:auto;
+  filter:brightness(1);
+}
+.vertical-carousel .album-card.next-1{
+  opacity:0.6;
+  transform:translate(10%,-50%) scale(0.96);
+  z-index:3;
+  filter:brightness(0.65) blur(1px);
+}
+.vertical-carousel .album-card.next-2{
+  opacity:0.45;
+  transform:translate(17%,-50%) scale(0.93);
+  z-index:2;
+  filter:brightness(0.45) blur(2px);
+}
+.vertical-carousel .album-card.next-3{
+  opacity:0.3;
+  transform:translate(24%,-50%) scale(0.9);
+  z-index:1;
+  filter:brightness(0.3) blur(3px);
+}
+.vertical-carousel .album-card.next-4{
+  opacity:0.2;
+  transform:translate(31%,-50%) scale(0.87);
+  z-index:0;
+  filter:brightness(0.2) blur(4px);
+}
+.vertical-carousel .album-card.hidden{
+  opacity:0;
+  z-index:-1;
+}
+/* ===== ปรับตำแหน่งหัวข้อแต่ละ section แยกกัน ===== */
+
+/* หัวข้ออัลบั้มหลัก */
+.title-main {
+  margin-top: 30px;
+}
+
+/* หัวข้อกิจกรรมแนะแนว (ขยับขึ้นได้ตรงนี้) */
+.title-guide {
+  margin-top: -60px;   /* ⬅️ ลดจาก 60px เหลือ 20px = ขยับขึ้น */
+}
+
+/* หัวข้ออัลบั้มแนวตั้ง */
+.title-vertical {
+  margin-top: -880px;
+}
+/* ===== หัวข้ออัลบั้มแนวตั้ง (ชิดขวา เหนืออัลบั้ม 3) ===== */
+.right-align-title {
+  text-align: right;
+  padding-right: 16%;
+  padding-left: 0;
+  margin-bottom: 170px; /* ระยะห่างจากอัลบั้ม */
+}
+.vertical-carousel .nav-btn.left {
+  left: auto;
+  right: 38%;   /* ปรับค่านี้เพื่อขยับเข้า/ออก */
+}
+
+.vertical-carousel .nav-btn.right {
+  right: 1%;    /* ปรับค่านี้เพื่อขยับเข้า/ออก */
+}
+
+/* ===== VIDEO + ALBUM WRAP ===== */
+.video-album-wrap{
+  display:flex;
+  gap:40px;
+  align-items:flex-start;   /* ⭐ อยู่ระดับเดียวกับอัลบั้ม */
+  width:100%;
+  padding:0 5%;
+}
+
+/* ===== คอลัมน์วิดีโอ ===== */
+.side-video-column{
+  flex:1.6;
+  display:flex;
+  flex-direction:column;
+  gap:32px;
+}
+
+/* ===== กล่องวิดีโอ ===== */
+.side-video{
+  width:100%;
+  aspect-ratio:16 / 9;
+  background:#000;
+  border-radius:28px;
+  overflow:hidden;
+  box-shadow:0 20px 40px rgba(0,0,0,.35);
+}
+
+.side-video video{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+}
+
+/* ===== ฝั่งอัลบั้ม ===== */
+.video-album-wrap .vertical-carousel{
+  flex:1;
+}
+
+</style>
+
+</head>
+<body>
+
+<!-- ================================================= -->
+<!-- ===== SECTION 1 : กิจกรรมแผนก ===== -->
+<!-- ================================================= -->
+<section class="album-section">
+  <h1 class="left-title title-main">รูปกิจกรรมแผนก</h1>
+
+  <div class="carousel-wrapper main-carousel">
+    <button class="nav-btn left" onclick="prevAlbum(mainCards, mainState)">‹</button>
+
+    <div class="carousel-track">
+
+      <a href="https://www.facebook.com/share/p/17pL3oyHjG/" target="_blank" class="album-card">
+        <div class="cover-grid">
+          <img src="imgac/1-2 ประกวดโครงงาน.jpg">
+          <img src="imgac/2-2 ประกวดโครงงาน.jpg">
+        </div>
+        <div class="count-badge">+139</div>
+      </a>
+
+
+      <a href="https://www.facebook.com/share/p/1ATb7uzfnd/" target="_blank" class="album-card">
+        <div class="cover-grid">
+          <img src="imgac/1-2 รายงานตัว.jpg">
+          <img src="imgac/2-2 รายงานตัว.jpg">
+        </div>
+        <div class="count-badge">+25</div>
+      </a>
+
+      <a href="https://www.facebook.com/share/p/1AVXe1X6Nb/" target="_blank" class="album-card">
+        <div class="cover-grid">
+          <img src="imgac/1-2 สอบโครงการ ปวส ส.jpg">
+          <img src="imgac/2-2 สอบโครงการ ปวส ส.jpg">
+        </div>
+        <div class="count-badge">+123</div>
+      </a>
+
+      <a href="https://www.facebook.com/share/p/1GaRwEouma/" target="_blank" class="album-card">
+        <div class="cover-grid">
+          <img src="imgac/1-2 สอบโครงการ ปวส ค.jpg">
+          <img src="imgac/2-2 สอบโครงการ ปวส ค.jpg">
+        </div>
+        <div class="count-badge">+156</div>
+      </a>
+      
+      <a href="https://www.facebook.com/share/p/1ATpCTwxGj/" target="_blank" class="album-card">
+        <div class="cover-grid">
+          <img src="imgac/1-2 สอบโครงการ ปวช.jpg">
+          <img src="imgac/2-2 สอบโครงการ ปวช.jpg">
+        </div>
+        <div class="count-badge">+116</div>
+      </a>
+
+      <a href="https://www.facebook.com/share/p/1Ar5XAnrjh/" target="_blank" class="album-card">
+        <div class="cover-grid">
+          <img src="imgac/1-2 สอบมาตรฐาน ปวช.jpg">
+          <img src="imgac/2-2 สอบมาตรฐาน ปวช.jpg">
+        </div>
+        <div class="count-badge">+55</div>
+      </a>
+
+      <a href="https://www.facebook.com/share/p/1HiH2pPVXG/" target="_blank" class="album-card">
+        <div class="cover-grid">
+          <img src="imgac/1-2 ไลฟ์สด.jpg">
+          <img src="imgac/2-2 ไลฟ์สด.jpg">
+        </div>
+        <div class="count-badge">+10</div>
+      </a>
+
+      <a href="https://www.facebook.com/share/p/1Aff26QAsR/" target="_blank" class="album-card">
+        <div class="cover-grid">
+          <img src="imgac/1-2 ตักบาตร.jpg">
+          <img src="imgac/2-2 ตักบาตร.jpg">
+        </div>
+        <div class="count-badge">+83</div>
+      </a>
+
+      <a href="https://www.facebook.com/share/p/1DNJ8JbLAb/" target="_blank" class="album-card">
+        <div class="cover-grid">
+          <img src="imgac/1-2 บัวลาย.jpg">
+          <img src="imgac/2-2 บัวลาย.jpg">
+        </div>
+        <div class="count-badge">+6</div>
+      </a>
+
+      <a href="https://www.facebook.com/share/p/1AEnixJqqb/" target="_blank" class="album-card">
+        <div class="cover-grid">
+          <img src="imgac/1-2 ประเมิน.jpg">
+          <img src="imgac/2-2 ประเมิน.jpg">
+        </div>
+        <div class="count-badge">+26</div>
+      </a>
+
+      <a href="https://www.facebook.com/share/p/1D2fYygx4u/" target="_blank" class="album-card">
+        <div class="cover-grid">
+          <img src="imgac/1-2 บัวลาย1.jpg">
+          <img src="imgac/2-2 บัวลาย1.jpg">
+        </div>
+        <div class="count-badge">+8</div>
+      </a>
+
+      <a href="https://www.facebook.com/share/p/1FnXg3joJp/" target="_blank" class="album-card">
+        <div class="cover-grid">
+          <img src="imgac/1-2 ประทาย.jpg">
+          <img src="imgac/2-2 ประทาย.jpg">
+        </div>
+        <div class="count-badge">+78</div>
+      </a>
+    </div>
+
+    <button class="nav-btn right" onclick="nextAlbum(mainCards, mainState)">›</button>
+  </div>
+</section>
+
+<!-- ================================================= -->
+<!-- ===== SECTION 2 : กิจกรรมแนะแนว (ขนาดเท่ากัน + ตัวหนังสือชิดซ้าย) ===== -->
+<!-- ================================================= -->
+<section class="album-section guidance-section">
+ <h1 class="left-title title-guide">กิจกรรมแนะแนว</h1>
+
+  <div class="carousel-wrapper guidance-carousel">
+    <button class="nav-btn left" onclick="prevAlbum(guideCards, guideState)">‹</button>
+
+    <div class="carousel-track">
+      <a href="https://www.facebook.com/share/p/1D2geRb3K1/" target="_blank" class="album-card">
+        <div class="cover-grid">
+          <img src="imgac/แนะแนว/1-2 วานิช.jpg">
+          <img src="imgac/แนะแนว/2-2 วานิช.jpg">
+        </div>
+        <div class="count-badge">+90</div>
+      </a>
+
+      <a href="https://www.facebook.com/share/p/1AHXwVv2fw/" target="_blank" class="album-card">
+        <div class="cover-grid">
+          <img src="imgac/แนะแนว/1-2 ท.3.jpg">
+          <img src="imgac/แนะแนว/2-2 ท.3.jpg">
+        </div>
+        <div class="count-badge">+85</div>
+      </a>
+
+      <a href="https://www.facebook.com/share/p/14QZLfpXa13/" target="_blank" class="album-card">
+        <div class="cover-grid">
+          <img src="imgac/แนะแนว/1-2 โคบาล.jpg">
+          <img src="imgac/แนะแนว/2-2 โคบาล.jpg">
+        </div>
+        <div class="count-badge">+57</div>
+      </a>
+
+      <a href="https://www.facebook.com/share/p/1C9Zj45iAg/" target="_blank" class="album-card">
+        <div class="cover-grid">
+          <img src="imgac/แนะแนว/1-2 ท.1.jpg">
+          <img src="imgac/แนะแนว/2-2 ท.1.jpg">
+        </div>
+        <div class="count-badge">+44</div>
+      </a>
+
+      <a href="https://www.facebook.com/share/p/1CLjpy635A/" target="_blank" class="album-card">
+        <div class="cover-grid">
+          <img src="imgac/แนะแนว/1-2 วังหิน.jpg">
+          <img src="imgac/แนะแนว/2-2 วังหิน.jpg">
+        </div>
+        <div class="count-badge">+104</div>
+      </a>
+
+
+
+
+
+    </div>
+
+    <button class="nav-btn right" onclick="nextAlbum(guideCards, guideState)">›</button>
+  </div>
+</section>
+
+<!-- ===== VIDEO + ALBUM SIDE BY SIDE ===== -->
+<div class="video-album-wrap">
+
+  <!-- คอลัมน์วิดีโอ -->
+  <div class="side-video-column">
+
+    <!-- วิดีโอที่ 1 -->
+    <div class="side-video">
+      <video autoplay muted loop playsinline>
+        <source src="video/9.mp4" type="video/mp4">
+      </video>
+    </div>
+
+    <!-- วิดีโอที่ 2 (กล่องใหม่) -->
+    <div class="side-video">
+      <video autoplay muted loop playsinline>
+        <source src="video/วิดีทัศน์ ประกวดสิ่งประดิษ คอมพิวเตอร์.mp4" type="video/mp4">
+      </video>
+    </div>
+
+  </div>
+
+  <!-- ===== อัลบั้มแนวตั้ง ===== -->
+  <section class="album-section vertical-carousel">
+  </section>
+
+</div>
+
+
+
+<!-- ================================================= -->
+<!-- ===== SECTION 3 : อัลบั้มแนวตั้ง 1:2 ===== -->
+<!-- ================================================= -->
+<section class="album-section vertical-carousel">
+  <h1 class="left-title title-vertical right-align-title">รูปกิจกรรมแผนก</h1>
+
+
+  <div class="carousel-wrapper">
+    <button class="nav-btn left" onclick="prevAlbum(verticalCards, verticalState)">‹</button>
+
+    <div class="carousel-track">
+
+      <a href="https://www.facebook.com/share/p/1Fsa38Vi7v/" target="_blank" class="album-card">
+        <div class="cover-grid-vertical">
+          <img src="imgac/รูปกิจกรรมแผนก2/1-2 ตั้ง.jpg">
+          <img src="imgac/รูปกิจกรรมแผนก2/2-2 ตั้ง.jpg">
+        </div>
+        <div class="count-badge">+28</div>
+      </a>
+
+       <a href="https://www.facebook.com/share/p/1BzkJragkm/" target="_blank" class="album-card">
+        <div class="cover-grid-vertical">
+          <img src="imgac/รูปกิจกรรมแผนก2/1-2 สอบธรรมะ.jpg">
+          <img src="imgac/รูปกิจกรรมแผนก2/2-2 สอบธรรมะ.jpg">
+        </div>
+        <div class="count-badge">+19</div>
+      </a>
+
+      <a href="https://www.facebook.com/share/p/1Jn2zXV7fg/" target="_blank" class="album-card">
+        <div class="cover-grid-vertical">
+          <img src="imgac/รูปกิจกรรมแผนก2/1-2 ทำความสะอาด.jpg">
+          <img src="imgac/รูปกิจกรรมแผนก2/2-2 ทำความสะอาด.jpg">
+        </div>
+        <div class="count-badge">+30</div>
+      </a>
+
+      <a href="https://www.facebook.com/share/p/1He9Cs4qsS/" target="_blank" class="album-card">
+        <div class="cover-grid-vertical">
+          <img src="imgac/รูปกิจกรรมแผนก2/1-2 ซ้อมประเมิน.jpg">
+          <img src="imgac/รูปกิจกรรมแผนก2/2-2 ซ้อมประเมิน.jpg">
+        </div>
+        <div class="count-badge">+31</div>
+      </a>
+
+      <a href="https://www.facebook.com/share/p/17hnUHFenw/" target="_blank" class="album-card">
+        <div class="cover-grid-vertical">
+          <img src="imgac/รูปกิจกรรมแผนก2/1-2 ติว.jpg">
+          <img src="imgac/รูปกิจกรรมแผนก2/2-2 ติว.jpg">
+        </div>
+        <div class="count-badge">+41</div>
+      </a>
+
+      <a href="https://www.facebook.com/share/p/17veLKJZ2u/" target="_blank" class="album-card">
+        <div class="cover-grid-vertical">
+          <img src="imgac/รูปกิจกรรมแผนก2/1-2 ประทาย.jpg">
+          <img src="imgac/รูปกิจกรรมแผนก2/2-2 ประทาย.jpg">
+        </div>
+        <div class="count-badge">+29</div>
+      </a>
+
+      <a href="https://www.facebook.com/share/p/1GXzxjdKu5/" target="_blank" class="album-card">
+        <div class="cover-grid-vertical">
+          <img src="imgac/รูปกิจกรรมแผนก2/1-2 ทักษะ.jpg">
+          <img src="imgac/รูปกิจกรรมแผนก2/2-2 ทักษะ.jpg">
+        </div>
+        <div class="count-badge">+41</div>
+      </a>
+
+      <a href="https://www.facebook.com/share/p/1DHkYCPpHv/" target="_blank" class="album-card">
+        <div class="cover-grid-vertical">
+          <img src="imgac/รูปกิจกรรมแผนก2/1-2 ประเมิน.jpg">
+          <img src="imgac/รูปกิจกรรมแผนก2/2-2 ประเมิน.jpg">
+        </div>
+        <div class="count-badge">+17</div>
+      </a>
+
+      <a href="https://www.facebook.com/share/p/1b49HqCEC2/" target="_blank" class="album-card">
+        <div class="cover-grid-vertical">
+          <img src="imgac/รูปกิจกรรมแผนก2/1-2 นวัตกรรม.jpg">
+          <img src="imgac/รูปกิจกรรมแผนก2/2-2 นวัตกรรม.jpg">
+        </div>
+        <div class="count-badge">+110</div>
+      </a>
+
+      <a href="https://www.facebook.com/share/p/1SuP7Fg7jV/" target="_blank" class="album-card">
+        <div class="cover-grid-vertical">
+          <img src="imgac/รูปกิจกรรมแผนก2/1-2 ปฐมนิเทศ.jpg">
+          <img src="imgac/รูปกิจกรรมแผนก2/2-2 ปฐมนิเทศ.jpg">
+        </div>
+        <div class="count-badge">+</div>
+      </a>
+
+    <button class="nav-btn right" onclick="nextAlbum(verticalCards, verticalState)">›</button>
+  </div>
+</section>
+
+<script>
+function setupCarousel(wrapperSelector){
+  const wrapper = document.querySelector(wrapperSelector);
+  const cards = wrapper.querySelectorAll('.album-card');
+  const state = { current: 0 };
+  updateCarousel(cards, state);
+  return { cards, state };
+}
+
+function updateCarousel(cards, state){
+  cards.forEach((card, index) => {
+    card.className = 'album-card';
+
+    const offset = (index - state.current + cards.length) % cards.length;
+
+    if (offset === 0) {
+      card.classList.add('active');
+    } else if (offset === 1) {
+      card.classList.add('next-1');
+    } else if (offset === 2) {
+      card.classList.add('next-2');
+    } else if (offset === 3) {
+      card.classList.add('next-3');
+    } else if (offset === 4) {
+      card.classList.add('next-4');
+    } else {
+      card.classList.add('hidden');
+    }
+  });
+}
+
+function nextAlbum(cards, state){
+  state.current = (state.current + 1) % cards.length;
+  updateCarousel(cards, state);
+}
+
+function prevAlbum(cards, state){
+  state.current = (state.current - 1 + cards.length) % cards.length;
+  updateCarousel(cards, state);
+}
+
+const mainCarousel = setupCarousel('.main-carousel');
+const mainCards = mainCarousel.cards;
+const mainState = mainCarousel.state;
+
+const guideCarousel = setupCarousel('.guidance-carousel');
+const guideCards = guideCarousel.cards;
+const guideState = guideCarousel.state;
+
+const verticalCarousel = setupCarousel('.vertical-carousel .carousel-wrapper');
+const verticalCards = verticalCarousel.cards;
+const verticalState = verticalCarousel.state;
+</script>
+
+</body>
+</html>
+
+

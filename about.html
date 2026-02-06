@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>แผนกวิชาคอมพิวเตอร์</title>
+<link rel="stylesheet" href="popup.css">
+</head>
+<body class="dark-page">
+
+<a href="index.html" class="back-btn">← กลับหน้าหลัก</a>
+<div class="page-title">หน้าแผนกวิชาคอมพิวเตอร์ (กำลังพัฒนา)</div>
+
+<div class="bottom-handle" onclick="toggleSheet()">
+  <svg viewBox="0 0 24 24">
+    <polyline points="6 14 12 8 18 14"/>
+  </svg>
+</div>
+
+<div class="popup-overlay" id="popupOverlay" onclick="closeSheet()"></div>
+
+<div class="bottom-sheet" id="bottomSheet">
+  <div class="sheet-content">
+    <h2>เมนูแผนกวิชาคอมพิวเตอร์</h2>
+    <div class="sheet-buttons">
+      <button>เกี่ยวกับแผนก</button>
+      <button>หลักสูตร</button>
+      <button>รายวิชา</button>
+      <button>บทเรียนออนไลน์</button>
+    </div>
+  </div>
+</div>
+
+<script src="popup.js"></script>
+</body>
+</html>

@@ -1,0 +1,503 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<title>หน้าหลัก</title>
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{
+  font-family:"FC Vision [Non-commercial]",sans-serif;
+  color:#fff;
+  overflow-x:hidden;
+  background: linear-gradient(120deg, #c4c4c4, #ffffff, #c4c4c4);
+  background-size: 300% 300%;
+  animation: gradientMove 12s ease infinite;
+}
+@keyframes gradientMove{
+  0%{background-position:0% 50%}
+  50%{background-position:100% 50%}
+  100%{background-position:0% 50%}
+}
+
+/* LOADER */
+#loader{
+  position:fixed;inset:0;
+  background:#09032a;
+  display:flex;justify-content:center;align-items:center;
+  z-index:9999;
+}
+.globe{width:120px;animation:spin 2.5s linear infinite}
+@keyframes spin{from{transform:rotate(0)}to{transform:rotate(360deg)}}
+
+/* NAVBAR */
+.navbar{
+  height:72px;background:#000;
+  display:flex;justify-content:space-between;align-items:center;
+  padding:0 40px;
+}
+.logo{display:flex;align-items:center;gap:10px;font-size:22px;font-weight:700}
+.logo img{width:38px}
+.nav a{
+  color:white;text-decoration:none;margin-left:18px;
+  padding:8px 16px;border-radius:20px;transition:.25s;
+}
+.nav a:hover{background:#00e0ff;color:#001233}
+.nav a.login{border:2px solid #00e0ff;color:#00e0ff}
+
+/* HERO */
+.hero-top{
+  position:relative;width:100%;min-height:90vh;aspect-ratio:16/9;
+  background:url("img/ccc.jpg") center/cover no-repeat;
+  display:flex;align-items:center;padding:0 80px;
+}
+.hero-text{max-width:700px}
+.hero-btn{
+  position: relative;
+  display:inline-block;
+  margin-top:220px;
+  padding:14px 150px;
+  border-radius:50px;
+  background:#000;color:#fff;
+  font-size:25px;font-weight:700;
+  text-decoration:none;
+  overflow:hidden;
+}
+.hero-btn span{position:relative;z-index:3}
+.hero-btn::before{
+  content:"";position:absolute;inset:-3px;border-radius:inherit;
+  background:linear-gradient(90deg,#ff004c,#ff8c00,#ffee00,#00ff85,#00e0ff,#8a2be2,#ff004c);
+  background-size:400% 400%;animation:glowMove 6s linear infinite;z-index:1;
+}
+.hero-btn::after{
+  content:"";position:absolute;inset:3px;background:#000;border-radius:inherit;z-index:2;
+}
+@keyframes glowMove{0%{background-position:0% 50%}100%{background-position:400% 50%}}
+
+/* TICKER */
+.ticker{
+  position:absolute;top:72px;left:0;width:100%;
+  display:flex;justify-content:flex-end;align-items:center;
+  gap:26px;padding:24px 90px;
+  background:rgba(255,255,255,0.75);
+  box-shadow:0 6px 8px rgba(0,0,0,.18),0 16px 30px rgba(0,0,0,.15);
+  z-index:900;
+}
+.ticker-box{
+  width:420px;overflow:hidden;border:2px solid #000;border-radius:40px;
+}
+.ticker-text{
+  padding-left:100%;white-space:nowrap;
+  font-size:26px;font-weight:bold;color:#000;
+  animation:run 6s linear infinite;
+}
+@keyframes run{from{transform:translateX(0)}to{transform:translateX(-100%)}}
+
+.dept-btn{
+  position: relative;
+  display: inline-block;
+  padding: 10px 28px;
+  border-radius: 40px;
+  background: #000;
+  color: #fff;
+  font-weight: 700;
+  font-size: 18px;
+  text-decoration: none;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.dept-btn span{
+  position: relative;
+  z-index: 2;
+}
+
+.dept-btn::before{
+  content:"";
+  position:absolute;
+  inset:-2px;
+  border-radius:inherit;
+  background:linear-gradient(120deg,
+    red, yellow, lime, cyan, blue, magenta, red);
+  background-size:300% 300%;
+  animation:rgbMove 4s linear infinite;
+  z-index:0;
+}
+
+.dept-btn::after{
+  content:"";
+  position:absolute;
+  inset:2px;
+  background:#000;
+  border-radius:inherit;
+  z-index:1;
+}
+
+@keyframes rgbMove{
+  0%{background-position:0% 50%}
+  100%{background-position:300% 50%}
+}
+
+/* TEXT WRAPPER */
+.text-wrapper{
+  max-width:1200px;
+  margin:20px 0 20px 40px;
+}
+
+/* TEXT SECTION */
+.text-section{
+  width:100%;
+  padding:20px 28px;
+  border-radius:24px;
+  background:transparent;
+  color:#000000;
+  position:relative;
+}
+
+.text-section h1 {
+  font-size: 34px;
+  margin-bottom: 15px;
+}
+
+.text-section p {
+  font-size: 16px;
+  line-height: 1.7;
+}
+
+.rgb-box{
+  position: relative;
+  background: #000;
+  border-radius: 28px;
+  padding: 28px 34px;
+  color: #fff;
+  overflow: hidden;
+}
+
+.rgb-box::before{
+  content:"";
+  position:absolute;
+  inset:-3px;
+  border-radius:inherit;
+  background:linear-gradient(120deg,
+    red, yellow, lime, cyan, blue, magenta, red);
+  background-size:400% 400%;
+  animation:rgbMove 4s linear infinite;
+  z-index:0;
+}
+
+.rgb-box::after{
+  content:"";
+  position:absolute;
+  inset:3px;
+  background:#000;
+  border-radius:inherit;
+  z-index:1;
+}
+
+.rgb-box > *{
+  position: relative;
+  z-index: 2;
+}
+
+/* SLIDER */
+.slider{
+  position: relative;
+  max-width:1200px;width:90%;aspect-ratio:3/1;
+  margin:0 0 0 40px;overflow:hidden;
+  border-radius:18px;box-shadow:0 20px 40px rgba(0,0,0,.35);
+}
+.slides{display:flex;height:100%;transition:transform .8s ease}
+.slide{min-width:100%;position:relative}
+.slide img{width:100%;height:100%;object-fit:cover}
+
+.slide::after{
+  content:"";position:absolute;top:-70%;left:-140%;
+  width:28%;height:260%;pointer-events:none;
+  background:
+    radial-gradient(ellipse at center,rgba(255,255,255,.65) 0%,rgba(255,255,255,.28) 30%,rgba(255,255,255,.08) 55%,transparent 72%),
+    linear-gradient(120deg,transparent 30%,rgba(255,255,255,.18) 50%,transparent 70%);
+  transform:rotate(18deg);filter:blur(12px);opacity:.85;
+  animation:lightSweep 5s linear infinite;
+}
+@keyframes lightSweep{from{left:-150%}to{left:150%}}
+
+.dots{
+  position:absolute;
+  bottom:14px;
+  left:50%;
+  transform:translateX(-50%);
+  display:flex;
+  gap:10px;
+  z-index:10;
+}
+.dots span{width:10px;height:10px;border-radius:50%;background:#555}
+.dots span.active{background:#00e0ff}
+
+/* GRID 16:9 */
+.grid-16-9{
+  max-width:1200px;margin:40px 0 40px 40px;
+  display:grid;grid-template-columns:1fr 1fr;gap:20px;
+}
+
+.box-16-9{
+  width:90%;
+  max-width:1200px;
+  margin:40px 0 80px 40px;
+  aspect-ratio:16/9;
+  border-radius:0;
+  overflow:hidden;
+  background:#000;
+}
+
+
+
+
+.box-16-9 img,.box-16-9 video
+{width:100%;height:100%;
+  object-fit:cover}
+
+/* POSTER ROW */
+.poster-row{
+  max-width:1200px;
+  margin:40px 0 80px 40px;
+  display:flex;
+  gap:20px;
+  flex-wrap:wrap;
+}
+.poster-card{
+  width:190px;height:280px;
+  border-radius:16px;overflow:hidden;
+  box-shadow:0 10px 25px rgba(0,0,0,.35);
+  transition:.3s ease;
+}
+.poster-card img{width:100%;height:100%;object-fit:cover;display:block}
+.poster-card:hover{
+  transform:translateY(-6px) scale(1.05);
+  box-shadow:0 18px 40px rgba(0,0,0,.55);
+}
+
+/* ================== */
+/* === ปุ่มติ่ง === */
+/* ================== */
+
+/* เบลอพื้นหลังเมื่อเมนูเปิด */
+body.menu-open .page-content {
+  filter: blur(6px);
+  transition: filter 0.3s ease;
+}
+
+/* กล่องครอบเมนู */
+.menu-wrapper {
+  position: fixed;
+  left: 50%;
+  bottom: 0;
+  transform: translateX(-50%) translateY(100%);
+  width: 50%;
+  max-width: 1100px;
+  z-index: 1000;
+  transition: transform 0.4s ease;
+}
+
+/* ตอนเปิดเมนู */
+body.menu-open .menu-wrapper {
+  transform: translateX(-50%) translateY(0);
+}
+
+/* ปุ่มติ่ง */
+.menu-toggle {
+  position: absolute;
+  top: -30px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 90px;
+  height: 28px;
+  border-radius: 20px;
+  background: rgba(255,255,255,0.85);
+  backdrop-filter: blur(6px);
+  box-shadow: 0 4px 12px rgba(0,0,0,0.25);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.menu-toggle span {
+  font-size: 14px;
+  color: #000;
+  transition: transform 0.3s ease;
+}
+
+/* หมุนลูกศร */
+body.menu-open .menu-toggle span {
+  transform: rotate(180deg);
+}
+
+/* แผงเมนู */
+.menu-panel {
+  background: rgba(255,255,255,0.85);
+  backdrop-filter: blur(10px);
+  border-radius: 22px;
+  padding: 24px 16px;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.25);
+}
+
+/* กลุ่มปุ่ม */
+.menu-group {
+  display: flex;
+  gap: 12px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.menu-group a {
+  padding: 12px 20px;
+  background: linear-gradient(145deg, #000, #222);
+  border-radius: 16px;
+  color: #fff;
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 0.3px;
+  box-shadow: 
+    0 6px 15px rgba(0,0,0,0.35),
+    inset 0 0 0 rgba(255,255,255,0);
+  transition: 
+    transform 0.15s ease,
+    box-shadow 0.15s ease,
+    background 0.2s ease;
+}
+
+.menu-group a:hover {
+  transform: translateY(-4px) scale(1.03);
+  background: linear-gradient(145deg, #111, #333);
+  box-shadow: 
+    0 10px 25px rgba(0,0,0,0.5),
+    0 0 12px rgba(255,255,255,0.15);
+}
+
+.menu-group a:active {
+  transform: translateY(-1px) scale(0.98);
+  box-shadow: 
+    0 4px 10px rgba(0,0,0,0.4),
+    inset 0 3px 8px rgba(0,0,0,0.6);
+}
+</style>
+</head>
+
+<body>
+
+<div id="loader">
+  <img src="img/globe.png" class="globe">
+</div>
+
+<div class="navbar">
+  <div class="logo">
+    <img src="img/logo.png">
+    <span>COMPUTER BUAYAI TECHNICAL COLLEGE</span>
+  </div>
+</div>
+
+<section class="hero-top">
+  <div class="hero-text">
+    <a href="news.html" class="hero-btn"><span>ข่าวสาร</span></a>
+  </div>
+</section>
+
+<div class="ticker">
+  <div class="ticker-box">
+    <div class="ticker-text">COMPUTER DEPARTMENT</div>
+  </div>
+  <a href="https://www.facebook.com/computer.bytc" class="dept-btn"><span>แผนกวิชาคอมพิวเตอร์</span></a>
+</div>
+
+<div class="page-content"></div>
+
+<div class="text-wrapper">
+  <div class="text-section no-rgb">
+    <h1>แผนกวิชาคอมพิวเตอร์</h1>
+    <p>ระบบจัดการแจ้งเตือนนักเรียน นักศึกษา และผู้ปกครอง<br>วิทยาลัยเทคนิคบัวใหญ่</p>
+  </div>
+</div>
+
+<div class="slider" id="slider">
+  <div class="slides" id="slides">
+    <div class="slide"><img src="img/แบนเนอร์ สิทธิฟรี.jpg"></div>
+    <div class="slide"><img src="img/นายก.jpg"></div>
+    <div class="slide"><img src="img/c.png"></div>
+    <div class="slide"><img src="img/d.png"></div>
+  </div>
+  <div class="dots" id="dots"></div>
+</div>
+
+
+ 
+
+<div class="text-wrapper">
+  <div class="text-section">
+    <h1>แผนกวิชาคอมพิวเตอร์ วิทยาลัยเทคนิคบัวใหญ่</h1>
+    <p>
+      แผนกวิชาคอมพิวเตอร์ วิทยาลัยเทคนิคบัวใหญ่ แหล่งเรียนรู้ด้านเทคโนโลยีสารสนเทศครบวงจร
+      อัปเดตความรู้ทันสมัย พร้อมสู่โลกดิจิทัล มุ่งเน้นการเรียนการสอนด้านคอมพิวเตอร์
+      ทั้งฮาร์ดแวร์ ซอฟต์แวร์ ระบบเครือข่าย โปรแกรมมิ่ง และงานดิจิทัลสมัยใหม่
+      เรียนจริง ปฏิบัติจริง พร้อมอุปกรณ์และห้องปฏิบัติการที่ได้มาตรฐาน
+      มุ่งพัฒนาผู้เรียนให้มีทักษะตรงตลาดแรงงาน พร้อมคุณธรรมและความรับผิดชอบ
+    </p>
+  </div>
+</div>
+
+<div class="poster-row">
+  <div class="poster-card"><img src="img/คุณธรรม 82x118.5.jpg"></div>
+  <div class="poster-card"><img src="img/โค้ด-82x118.jpg"></div>
+  <div class="poster-card"><img src="img/กราฟิก-82x118.jpg"></div>
+  <div class="poster-card"><img src="img/เครือข่าย-82x118.jpg"></div>
+  <div class="poster-card"><img src="img/เอไอ 82x118.5.jpg"></div>
+</div>
+ 
+
+
+
+<!-- ===== ปุ่มติ่ง + เมนูลอย ===== -->
+<div class="menu-wrapper">
+  <div class="menu-toggle" onclick="toggleMenu()">
+    <span>▲</span>
+  </div>
+
+  <div class="menu-panel">
+    <div class="menu-group">
+      <a href="index.html">หน้าแรก</a>
+      <a href="activity.html">กิจกรรม</a>
+      <a href="#">ดาวน์โหลด</a>
+    </div>
+  </div>
+</div>
+
+<script>
+window.onload=()=>document.getElementById("loader").style.display="none";
+
+const slides=document.getElementById("slides");
+const dots=document.getElementById("dots");
+let index=0;
+const total=slides.children.length;
+
+for(let i=0;i<total;i++){
+  const d=document.createElement("span");
+  if(i===0)d.classList.add("active");
+  dots.appendChild(d);
+}
+
+setInterval(()=>{
+  index=(index+1)%total;
+  slides.style.transform=`translateX(-${index*100}%)`;
+  dots.querySelectorAll("span").forEach((d,i)=>{
+    d.classList.toggle("active",i===index);
+  });
+},4000);
+
+/* ปุ่มติ่ง */
+function toggleMenu() {
+  document.body.classList.toggle("menu-open");
+}
+</script>
+
+</body>
+</html>

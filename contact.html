@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<title>แผนกวิชาคอมพิวเตอร์</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+
+    /* ===== FONT ===== */
+    @font-face{
+      font-family:"FC Vision [Non-commercial]";
+      src:url("fonts/FCVision[Non-commercial]-Regular.ttf") format("truetype");
+      font-weight: normal;
+      font-style: normal;
+    }
+    @font-face{
+      font-family:"FC Vision [Non-commercial]";
+      src:url("fonts/FCVision[Non-commercial]-Bold.ttf") format("truetype");
+      font-weight: bold;
+      font-style: normal;
+    }
+    @font-face{
+      font-family:"Impact";
+      src:url("fonts/impact.ttf") format("truetype");
+      font-weight: normal;
+      font-style: normal;
+    }
+    
+    /* ===== RESET ===== */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    
+    body {
+      font-family: "FC Vision [Non-commercial]", sans-serif;
+      min-height: 100vh;
+      background: url("https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=1600&q=80") center/cover no-repeat;
+      overflow-x: hidden;
+    }
+    
+    /* ภาษาอังกฤษใช้ Impact */
+    .eng {
+      font-family: Impact, sans-serif;
+    }
+    
+    /* เบลอพื้นหลังเมื่อเมนูเปิด */
+    body.menu-open .page-content {
+      filter: blur(6px);
+      transition: filter 0.3s ease;
+    }
+    
+    .page-content {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      text-align: center;
+    }
+    
+    /* Hero */
+    .hero h1 {
+      font-size: 3rem;
+      margin-bottom: 10px;
+    }
+    .hero p {
+      font-size: 1.2rem;
+      opacity: 0.9;
+    }
+    
+    /* กล่องครอบเมนู */
+    .menu-wrapper {
+      position: fixed;
+      left: 50%;
+      bottom: 0;
+      transform: translateX(-50%) translateY(100%);
+      width: 70%;
+      max-width: 1100px;
+      z-index: 1000;
+      transition: transform 0.4s ease;
+    }
+    
+    /* ตอนเปิดเมนู */
+    body.menu-open .menu-wrapper {
+      transform: translateX(-50%) translateY(0);
+    }
+    
+    /* ปุ่มติ่ง */
+    .menu-toggle {
+      position: absolute;
+      top: -30px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 90px;
+      height: 28px;
+      border-radius: 20px;
+      background: rgba(255,255,255,0.85);
+      backdrop-filter: blur(6px);
+      box-shadow: 0 4px 12px rgba(0,0,0,0.25);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+    
+    .menu-toggle span {
+      font-size: 14px;
+      color: #000;
+      transition: transform 0.3s ease;
+    }
+    
+    /* หมุนลูกศร */
+    body.menu-open .menu-toggle span {
+      transform: rotate(180deg);
+    }
+    
+    /* แผงเมนู */
+    .menu-panel {
+      background: rgba(255,255,255,0.85);
+      backdrop-filter: blur(10px);
+      border-radius: 22px;
+      padding: 24px 16px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.25);
+    }
+    
+    /* กลุ่มปุ่ม */
+    .menu-group {
+      display: flex;
+      gap: 12px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+    
+    .menu-group a {
+      padding: 12px 20px;
+      background: linear-gradient(145deg, #000, #222);
+      border-radius: 16px;
+      color: #fff;
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 600;
+      letter-spacing: 0.3px;
+      box-shadow: 
+        0 6px 15px rgba(0,0,0,0.35),
+        inset 0 0 0 rgba(255,255,255,0);
+      transition: 
+        transform 0.15s ease,
+        box-shadow 0.15s ease,
+        background 0.2s ease;
+    }
+    
+    .menu-group a:hover {
+      transform: translateY(-4px) scale(1.03);
+      background: linear-gradient(145deg, #111, #333);
+      box-shadow: 
+        0 10px 25px rgba(0,0,0,0.5),
+        0 0 12px rgba(255,255,255,0.15);
+    }
+    
+    .menu-group a:active {
+      transform: translateY(-1px) scale(0.98);
+      box-shadow: 
+        0 4px 10px rgba(0,0,0,0.4),
+        inset 0 3px 8px rgba(0,0,0,0.6);
+    }
+    
+    </style>
+    
+</head>
+<body>
+
+
+<!-- เมนู -->
+<div class="menu-wrapper">
+
+  <!-- ติ่ง -->
+  <div class="menu-toggle" onclick="toggleMenu()">
+    <span>▲</span>
+  </div>
+
+  <!-- แผง -->
+  <div class="menu-panel">
+    <div class="menu-group">
+        <a href="index.html">หน้าแรก</a>
+      <a href="#">ติดต่อเรา</a>
+      <a href="#">แผนที่</a>
+      <a href="#">ช่องทางออนไลน์</a>
+      <a href="teacher.html">ติดต่อครู</a>
+    </div>
+  </div>
+
+</div>
+
+<script>
+function toggleMenu() {
+  document.body.classList.toggle("menu-open");
+}
+</script>
+
+</body>
+</html>

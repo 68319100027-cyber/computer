@@ -1,0 +1,677 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<title>แผนกวิชาคอมพิวเตอร์</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+
+    /* ===== FONT ===== */
+    @font-face{
+      font-family:"FC Vision [Non-commercial]";
+      src:url("fonts/FCVision[Non-commercial]-Regular.ttf") format("truetype");
+      font-weight: normal;
+      font-style: normal;
+    }
+    @font-face{
+      font-family:"FC Vision [Non-commercial]";
+      src:url("fonts/FCVision[Non-commercial]-Bold.ttf") format("truetype");
+      font-weight: bold;
+      font-style: normal;
+    }
+    @font-face{
+      font-family:"Impact";
+      src:url("fonts/impact.ttf") format("truetype");
+      font-weight: normal;
+      font-style: normal;
+    }
+    
+    /* ===== RESET ===== */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    
+    body {
+      font-family: "FC Vision [Non-commercial]", sans-serif;
+      min-height: 100vh;
+      background: url("https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=1600&q=80") center/cover no-repeat;
+      overflow-x: hidden;
+    }
+    
+    /* ภาษาอังกฤษใช้ Impact */
+    .eng {
+      font-family: Impact, sans-serif;
+    }
+    
+    /* เบลอพื้นหลังเมื่อเมนูเปิด */
+    body.menu-open .page-content {
+      filter: blur(6px);
+      transition: filter 0.3s ease;
+    }
+    
+    .page-content {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      text-align: center;
+    }
+    
+    /* Hero */
+    .hero h1 {
+      font-size: 3rem;
+      margin-bottom: 10px;
+    }
+    .hero p {
+      font-size: 1.2rem;
+      opacity: 0.9;
+    }
+    
+    /* กล่องครอบเมนู */
+    .menu-wrapper {
+      position: fixed;
+      left: 50%;
+      bottom: 0;
+      transform: translateX(-50%) translateY(100%);
+      width: 95%;
+      max-width: 1100px;
+      z-index: 1000;
+      transition: transform 0.4s ease;
+    }
+    
+    /* ตอนเปิดเมนู */
+    body.menu-open .menu-wrapper {
+      transform: translateX(-50%) translateY(0);
+    }
+    
+    /* ปุ่มติ่ง */
+    .menu-toggle {
+      position: absolute;
+      top: -30px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 90px;
+      height: 28px;
+      border-radius: 20px;
+      background: rgba(255,255,255,0.85);
+      backdrop-filter: blur(6px);
+      box-shadow: 0 4px 12px rgba(0,0,0,0.25);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+    
+    .menu-toggle span {
+      font-size: 14px;
+      color: #000;
+      transition: transform 0.3s ease;
+    }
+    
+    /* หมุนลูกศร */
+    body.menu-open .menu-toggle span {
+      transform: rotate(180deg);
+    }
+    
+    /* แผงเมนู */
+    .menu-panel {
+      background: rgba(255,255,255,0.85);
+      backdrop-filter: blur(10px);
+      border-radius: 22px;
+      padding: 24px 16px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.25);
+    }
+    
+    /* กลุ่มปุ่ม */
+    .menu-group {
+      display: flex;
+      gap: 12px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+    
+    .menu-group a {
+      padding: 12px 20px;
+      background: linear-gradient(145deg, #000, #222);
+      border-radius: 16px;
+      color: #fff;
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 600;
+      letter-spacing: 0.3px;
+      box-shadow: 
+        0 6px 15px rgba(0,0,0,0.35),
+        inset 0 0 0 rgba(255,255,255,0);
+      transition: 
+        transform 0.15s ease,
+        box-shadow 0.15s ease,
+        background 0.2s ease;
+    }
+    
+    .menu-group a:hover {
+      transform: translateY(-4px) scale(1.03);
+      background: linear-gradient(145deg, #111, #333);
+      box-shadow: 
+        0 10px 25px rgba(0,0,0,0.5),
+        0 0 12px rgba(255,255,255,0.15);
+    }
+    
+    .menu-group a:active {
+      transform: translateY(-1px) scale(0.98);
+      box-shadow: 
+        0 4px 10px rgba(0,0,0,0.4),
+        inset 0 3px 8px rgba(0,0,0,0.6);
+    }
+    
+    </style>
+    
+</head>
+<body>
+
+
+<!-- เมนู -->
+<div class="menu-wrapper">
+
+  <!-- ติ่ง -->
+  <div class="menu-toggle" onclick="toggleMenu()">
+    <span>▲</span>
+  </div>
+
+  <!-- แผง -->
+  <div class="menu-panel">
+    <div class="menu-group">
+        <a href="index.html">หน้าแรก</a>
+      <a href="#">หลักสูตร</a>
+      <a href="#">รายวิชา</a>
+      <a href="#">บทเรียนออนไลน์</a>
+    </div>
+  </div>
+
+</div>
+
+<script>
+function toggleMenu() {
+  document.body.classList.toggle("menu-open");
+}
+</script>
+
+</body>
+</html>
+
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <title>นักเรียนแผนกคอมพิวเตอร์</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <style>
+    /* ===== FONT ===== */
+    @font-face {
+      font-family: "FC Vision";
+      src: url("fonts/FCVision[Non-commercial].ttf") format("truetype");
+      font-weight: normal;
+      font-style: normal;
+    }
+
+    * {
+      box-sizing: border-box;
+      font-family: "FC Vision", sans-serif;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      height: auto;
+      overflow-x: hidden;
+      overflow-y: auto;
+    }
+
+    body {
+      background: linear-gradient(135deg, #2b0f13, #4b1c21, #6d2a2f);
+      color: #fff;
+    }
+
+    /* ===== TOP BAR ===== */
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 14px 24px;
+      background: rgba(0,0,0,0.25);
+      backdrop-filter: blur(12px);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .topbar .logo {
+      font-size: 20px;
+      font-weight: bold;
+    }
+
+    .topbar .right {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .search-box {
+      background: rgba(255,255,255,0.12);
+      border-radius: 999px;
+      padding: 6px 14px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 14px;
+    }
+
+    .search-box input {
+      background: transparent;
+      border: none;
+      outline: none;
+      color: #fff;
+      width: 160px;
+    }
+
+    .icon-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.15);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+
+    /* ===== HERO ===== */
+    .hero {
+      margin: 24px;
+      background: linear-gradient(135deg, #ff9a5f, #ff7a4a);
+      border-radius: 24px;
+      padding: 28px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      box-shadow: 0 15px 40px rgba(0,0,0,0.35);
+    }
+
+    .hero-left {
+      max-width: 520px;
+    }
+
+    .hero-tags {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .hero-tag {
+      background: rgba(0,0,0,0.2);
+      border-radius: 999px;
+      padding: 4px 12px;
+      font-size: 13px;
+    }
+
+    .hero-title {
+      font-size: 30px;
+      font-weight: bold;
+      margin-bottom: 10px;
+    }
+
+    .hero-desc {
+      font-size: 15px;
+      line-height: 1.7;
+      opacity: 0.95;
+      margin-bottom: 16px;
+    }
+
+    .hero-btn {
+      background: #111;
+      color: #fff;
+      border: none;
+      border-radius: 999px;
+      padding: 10px 22px;
+      font-size: 14px;
+      cursor: pointer;
+    }
+
+    .hero-right {
+      font-size: 14px;
+      opacity: 0.9;
+    }
+
+    /* ===== SECTION TITLE ===== */
+    .section {
+      padding: 0 24px;
+      margin-top: 20px;
+    }
+
+    .section-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+    }
+
+    .section-title {
+      font-size: 18px;
+      font-weight: bold;
+    }
+
+    .section-more {
+      font-size: 13px;
+      opacity: 0.7;
+      cursor: pointer;
+    }
+
+    /* ===== CARDS ===== */
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 16px;
+    }
+
+    .card {
+      background: rgba(255,255,255,0.08);
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.4);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      cursor: pointer;
+    }
+
+    .card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 18px 40px rgba(0,0,0,0.55);
+    }
+
+    .card-img {
+      height: 150px;
+      background-size: cover;
+      background-position: center;
+    }
+
+    .card-content {
+      padding: 14px;
+    }
+
+    .card-tag {
+      display: inline-block;
+      background: rgba(0,0,0,0.35);
+      padding: 2px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      margin-bottom: 6px;
+    }
+
+    .card-title {
+      font-size: 16px;
+      font-weight: bold;
+      margin-bottom: 6px;
+    }
+
+    .card-desc {
+      font-size: 13px;
+      opacity: 0.85;
+      line-height: 1.5;
+    }
+
+    /* ===== STATS + CLOCK ===== */
+    .bottom-area {
+      margin: 40px 24px 80px;
+      background: rgba(255,255,255,0.06);
+      border-radius: 28px;
+      padding: 28px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .circle-wrapper {
+      position: relative;
+      width: 180px;
+      height: 180px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .circle-glow {
+      position: absolute;
+      inset: -16px;
+      border-radius: 50%;
+      background: conic-gradient(
+        from 0deg,
+        #ff5f6d,
+        #ffc371,
+        #47c6ff,
+        #b96bff,
+        #ff5f6d
+      );
+      filter: blur(18px);
+      animation: rotateGlow 6s linear infinite, pulseGlow 1.4s ease-in-out infinite alternate;
+      z-index: 1;
+    }
+
+    @keyframes rotateGlow {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    @keyframes pulseGlow {
+      from { filter: blur(14px) brightness(1); }
+      to { filter: blur(22px) brightness(1.4); }
+    }
+
+    .circle-core {
+      position: relative;
+      width: 145px;
+      height: 145px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #1b0d10, #3a171c);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      z-index: 2;
+      box-shadow: inset 0 0 20px rgba(255,255,255,0.05),
+                  0 10px 30px rgba(0,0,0,0.6);
+    }
+
+    .circle-text small {
+      display: block;
+      font-size: 12px;
+      opacity: 0.7;
+      margin-bottom: 4px;
+    }
+
+    .circle-text strong {
+      font-size: 22px;
+      font-weight: bold;
+      letter-spacing: 1px;
+    }
+
+    .clock-area {
+      text-align: center;
+      min-width: 200px;
+    }
+
+    .clock-time {
+      font-size: 28px;
+      font-weight: bold;
+      letter-spacing: 2px;
+      margin-bottom: 4px;
+    }
+
+    .clock-date {
+      font-size: 13px;
+      opacity: 0.8;
+      margin-bottom: 6px;
+    }
+
+    .clock-weather {
+      font-size: 14px;
+      opacity: 0.9;
+    }
+
+    /* ===== FOOTER SPACER ===== */
+    .spacer {
+      height: 40px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- TOP BAR -->
+  <div class="topbar">
+    <div class="logo">นักเรียนแผนกคอมพิวเตอร์ 👨‍💻🎓</div>
+
+    <div class="right">
+      <div class="search-box">
+        🔍 <input type="text" placeholder="ค้นหาแผนก / หลักสูตร / กิจกรรม">
+      </div>
+      <div class="icon-btn">🔔</div>
+      <div class="icon-btn">👤</div>
+    </div>
+  </div>
+
+  <!-- HERO -->
+  <div class="hero">
+    <div class="hero-left">
+      <div class="hero-tags">
+        <div class="hero-tag">📚 หลักสูตร</div>
+        <div class="hero-tag">💻 เทคโนโลยี</div>
+        <div class="hero-tag">🚀 นวัตกรรม</div>
+      </div>
+
+      <div class="hero-title">แผนกวิชาคอมพิวเตอร์</div>
+      <div class="hero-desc">
+        ศูนย์กลางการพัฒนาทักษะด้านโปรแกรมมิ่ง เครือข่าย และเทคโนโลยีดิจิทัล
+        เพื่อเตรียมความพร้อมสู่อาชีพในอนาคต
+      </div>
+      <button class="hero-btn">เข้าสู่ระบบ</button>
+    </div>
+
+    <div class="hero-right">💻 Computer Department</div>
+  </div>
+
+  <!-- SECTION -->
+  <div class="section">
+    <div class="section-header">
+      <div class="section-title">โครงงาน & กิจกรรมใหม่</div>
+      <div class="section-more">ดูทั้งหมด →</div>
+    </div>
+
+    <div class="cards">
+      <div class="card">
+        <div class="card-img" style="background-image:url('https://images.unsplash.com/photo-1581093588401-22f6366dfe57?auto=format&fit=crop&w=800&q=60');"></div>
+        <div class="card-content">
+          <div class="card-tag">ใหม่</div>
+          <div class="card-title">ระบบบ้านอัจฉริยะ</div>
+          <div class="card-desc">พัฒนาเว็บควบคุมอุปกรณ์ด้วย HTML, CSS, JS และ IoT</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-img" style="background-image:url('https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&w=800&q=60');"></div>
+        <div class="card-content">
+          <div class="card-tag">กิจกรรม</div>
+          <div class="card-title">แข่งขันทักษะคอมพิวเตอร์</div>
+          <div class="card-desc">อบรม LAN, Wi-Fi และระบบเครือข่ายภายในองค์กร</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-img" style="background-image:url('https://images.unsplash.com/photo-1581090700227-3c19e9a64b05?auto=format&fit=crop&w=800&q=60');"></div>
+        <div class="card-content">
+          <div class="card-tag">AI & IoT</div>
+          <div class="card-title">ระบบตรวจจับอัจฉริยะ</div>
+          <div class="card-desc">ผสาน AI กับ IoT เพื่อวิเคราะห์ข้อมูลแบบเรียลไทม์</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-img" style="background-image:url('https://images.unsplash.com/photo-1555949963-aa79dcee981d?auto=format&fit=crop&w=800&q=60');"></div>
+        <div class="card-content">
+          <div class="card-tag">ใหม่</div>
+          <div class="card-title">Cyber Security</div>
+          <div class="card-desc">ศึกษาและป้องกันภัยคุกคามทางไซเบอร์ในระบบเครือข่าย</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- BOTTOM AREA -->
+  <div class="bottom-area">
+    <div class="circle-wrapper">
+      <div class="circle-glow"></div>
+      <div class="circle-core">
+        <div class="circle-text">
+          <small>เวลารวมการใช้งาน</small>
+          <strong>12,340h</strong>
+        </div>
+      </div>
+    </div>
+
+    <div class="clock-area">
+      <div class="clock-time" id="clockTime">--:--:--</div>
+      <div class="clock-date" id="clockDate">--</div>
+      <div class="clock-weather" id="clockWeather">กำลังโหลดสภาพอากาศ...</div>
+    </div>
+  </div>
+
+  <div class="spacer"></div>
+
+  <script>
+    /* ===== CLOCK ===== */
+    function updateClock() {
+      const now = new Date();
+      const time = now.toLocaleTimeString('th-TH');
+      const date = now.toLocaleDateString('th-TH', {
+        weekday: 'long',
+        year: 'numeric',
+        month: 'long',
+        day: 'numeric'
+      });
+
+      document.getElementById('clockTime').textContent = time;
+      document.getElementById('clockDate').textContent = date;
+    }
+
+    setInterval(updateClock, 1000);
+    updateClock();
+
+    /* ===== WEATHER (ใส่ API KEY ของคุณเอง) ===== */
+    const API_KEY = "82e2f842b1f35f22ac47b5648e10e11d";
+    const CITY = "Bua Yai,TH";
+
+    async function updateWeather() {
+      try {
+        const res = await fetch(
+          `https://api.openweathermap.org/data/2.5/weather?q=${CITY}&units=metric&lang=th&appid=${API_KEY}`
+        );
+        const data = await res.json();
+        const temp = Math.round(data.main.temp);
+        const desc = data.weather[0].description;
+        document.getElementById('clockWeather').textContent = `🌤 ${desc} ${temp}°C`;
+      } catch (err) {
+        document.getElementById('clockWeather').textContent = "❌ โหลดสภาพอากาศไม่ได้";
+      }
+    }
+
+    updateWeather();
+    setInterval(updateWeather, 600000); // อัปเดตทุก 10 นาที
+  </script>
+
+</body>
+</html>
+
